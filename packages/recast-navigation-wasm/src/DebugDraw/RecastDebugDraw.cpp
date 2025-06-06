@@ -1,5 +1,15 @@
 #include "RecastDebugDraw.h"
 
+void RecastDebugDraw::debugDrawTriMesh(duDebugDraw* dd, const float* verts, int nverts, const int* tris, const float* normals, int ntris, const unsigned char* flags, const float texScale)
+{
+    duDebugDrawTriMesh(dd, verts, nverts, tris, normals, ntris, flags, texScale);
+}
+
+void RecastDebugDraw::debugDrawTriMeshSlope(duDebugDraw* dd, const float* verts, int nverts, const int* tris, const float* normals, int ntris, const float walkableSlopeAngle, const float texScale)
+{
+    duDebugDrawTriMeshSlope(dd, verts, nverts, tris, normals, ntris, walkableSlopeAngle, texScale);
+}
+
 void RecastDebugDraw::debugDrawHeightfieldSolid(duDebugDraw *dd, const rcHeightfield &hf)
 {
     duDebugDrawHeightfieldSolid(dd, hf);

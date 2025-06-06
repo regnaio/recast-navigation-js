@@ -6,6 +6,9 @@
 class RecastDebugDraw
 {
 public:
+    void debugDrawTriMesh(duDebugDraw* dd, const float* verts, int nverts, const int* tris, const float* normals, int ntris, const unsigned char* flags, const float texScale);
+    void debugDrawTriMeshSlope(duDebugDraw* dd, const float* verts, int nverts, const int* tris, const float* normals, int ntris, const float walkableSlopeAngle, const float texScale);
+
     void debugDrawHeightfieldSolid(duDebugDraw *dd, const rcHeightfield &hf);
     void debugDrawHeightfieldWalkable(duDebugDraw *dd, const rcHeightfield &hf);
     void debugDrawCompactHeightfieldSolid(duDebugDraw *dd, const rcCompactHeightfield &chf);
