@@ -25,4 +25,6 @@ cd ./recast-navigation-js/
 
 ./ci/build-wasm.sh
 
+./ci/build-wasm-debug.sh
+
 ```
