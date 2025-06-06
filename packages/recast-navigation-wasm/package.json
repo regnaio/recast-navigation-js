@@ -41,8 +41,9 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "sh build.sh",
-    "build:debug": "sh build.sh debug"
+    "clean": "rm -rf ./build/ && rm -rf ./dist/",
+    "build": "npm run clean && sh build.sh",
+    "build:debug": "npm run clean && sh build.sh debug"
   },
   "devDependencies": {
     "webidl-dts-gen": "^1.11.0"
