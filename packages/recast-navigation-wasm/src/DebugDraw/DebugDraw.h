@@ -24,4 +24,5 @@ public:
     virtual void handleEnd() = 0;
 
     unsigned int duRGBA(int r, int g, int b, int a);
+    unsigned int duRGBAf(float fr, float fg, float fb, float fa);
 };
