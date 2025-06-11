@@ -39,3 +39,8 @@ void DebugDraw::end()
 {
     handleEnd();
 }
+
+unsigned int DebugDraw::duRGBA(int r, int g, int b, int a)
+{
+    duRGBA(r, g, b, a);
+}

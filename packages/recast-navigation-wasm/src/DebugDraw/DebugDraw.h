@@ -22,4 +22,6 @@ public:
     virtual void handleVertexWithColor(const float x, const float y, const float z, unsigned int color) = 0;
     virtual void handleVertexWithColorAndUV(const float x, const float y, const float z, unsigned int color, const float u, const float v) = 0;
     virtual void handleEnd() = 0;
+
+    unsigned int duRGBA(int r, int g, int b, int a);
 };
