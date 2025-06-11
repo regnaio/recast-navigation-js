@@ -27,10 +27,10 @@ public:
     unsigned int RGBAf(float fr, float fg, float fb, float fa);
     unsigned int IntToCol(int i, int a);
     void IntToColVector(int i, float *col);
-    inline unsigned int MultCol(const unsigned int col, const unsigned int d);
-    inline unsigned int DarkenCol(unsigned int col);
-    inline unsigned int LerpCol(unsigned int ca, unsigned int cb, unsigned int u);
-    inline unsigned int TransCol(unsigned int c, unsigned int a);
+    unsigned int MultCol(const unsigned int col, const unsigned int d);
+    unsigned int DarkenCol(unsigned int col);
+    unsigned int LerpCol(unsigned int ca, unsigned int cb, unsigned int u);
+    unsigned int TransCol(unsigned int c, unsigned int a);
 
     void CalcBoxColors(unsigned int *colors, unsigned int colTop, unsigned int colSide);
     void DebugDrawCylinderWire(struct duDebugDraw *dd, float minx, float miny, float minz, float maxx, float maxy, float maxz, unsigned int col, const float lineWidth);
