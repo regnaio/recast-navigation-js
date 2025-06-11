@@ -1263,3 +1263,33 @@ interface DetourDebugDraw {
     void debugDrawTileCacheContours(duDebugDraw dd, [Const, Ref] dtTileCacheContourSet lcset, [Const] float[] orig, [Const] float cs, [Const] float ch);
     void debugDrawTileCachePolyMesh(duDebugDraw dd, [Const, Ref] dtTileCachePolyMesh pmesh, [Const] float[] orig, [Const] float cs, [Const] float ch);
 };
+
+enum DrawNavMeshFlags {
+    "DrawNavMeshFlags::DU_DRAWNAVMESH_OFFMESHCONS",
+    "DrawNavMeshFlags::DU_DRAWNAVMESH_CLOSEDLIST",
+    "DrawNavMeshFlags::DU_DRAWNAVMESH_COLOR_TILES"
+};
+
+enum SamplePolyAreas {
+    "SamplePolyAreas::SAMPLE_POLYAREA_GROUND",
+    "SamplePolyAreas::SAMPLE_POLYAREA_WATER",
+    "SamplePolyAreas::SAMPLE_POLYAREA_ROAD",
+    "SamplePolyAreas::SAMPLE_POLYAREA_DOOR",
+    "SamplePolyAreas::SAMPLE_POLYAREA_GRASS",
+    "SamplePolyAreas::SAMPLE_POLYAREA_JUMP"
+};
+
+enum SamplePolyFlags {
+    "SamplePolyFlags::SAMPLE_POLYFLAGS_WALK",
+    "SamplePolyFlags::SAMPLE_POLYFLAGS_SWIM",
+    "SamplePolyFlags::SAMPLE_POLYFLAGS_DOOR",
+    "SamplePolyFlags::SAMPLE_POLYFLAGS_JUMP",
+    "SamplePolyFlags::SAMPLE_POLYFLAGS_DISABLED",
+    "SamplePolyFlags::SAMPLE_POLYFLAGS_ALL"
+};
+
+enum SamplePartitionType {
+    "SamplePartitionType::SAMPLE_PARTITION_WATERSHED",
+    "SamplePartitionType::SAMPLE_PARTITION_MONOTONE",
+    "SamplePartitionType::SAMPLE_PARTITION_LAYERS"
+};
