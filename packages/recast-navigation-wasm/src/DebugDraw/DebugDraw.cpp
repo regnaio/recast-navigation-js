@@ -45,7 +45,7 @@ unsigned int DebugDraw::duRGBA(int r, int g, int b, int a)
     duRGBA(r, g, b, a);
 }
 
-unsigned int duRGBAf(float fr, float fg, float fb, float fa)
+unsigned int DebugDraw::duRGBAf(float fr, float fg, float fb, float fa)
 {
     return duRGBAf(fr, fg, fb, fa);
 }
