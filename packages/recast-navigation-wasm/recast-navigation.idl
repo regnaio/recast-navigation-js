@@ -1209,6 +1209,7 @@ interface duDebugDraw {
 
 interface DebugDraw {
     unsigned long duRGBA(long r, long g, long b, long a);
+    unsigned long duRGBAf(float fr, float fg, float fb, float fa);
 };
 DebugDraw implements duDebugDraw;
 

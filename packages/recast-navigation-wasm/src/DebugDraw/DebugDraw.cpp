@@ -49,3 +49,128 @@ unsigned int DebugDraw::duRGBAf(float fr, float fg, float fb, float fa)
 {
     return duRGBAf(fr, fg, fb, fa);
 }
+
+unsigned int DebugDraw::duIntToCol(int i, int a)
+{
+    return duIntToCol(i, a);
+}
+
+void DebugDraw::duIntToCol(int i, float *col)
+{
+    return duIntToCol(i, col);
+}
+
+unsigned int DebugDraw::duMultCol(const unsigned int col, const unsigned int d)
+{
+    return duMultCol(col, d);
+}
+
+unsigned int DebugDraw::duDarkenCol(unsigned int col)
+{
+    return duDarkenCol(col);
+}
+
+unsigned int DebugDraw::duLerpCol(unsigned int ca, unsigned int cb, unsigned int u)
+{
+    return duLerpCol(ca, cb, u);
+}
+
+unsigned int DebugDraw::duTransCol(unsigned int c, unsigned int a)
+{
+    return duTransCol(c, a);
+}
+
+void DebugDraw::duCalcBoxColors(unsigned int *colors, unsigned int colTop, unsigned int colSide)
+{
+    duCalcBoxColors(colors, colTop, colSide);
+}
+
+void DebugDraw::duDebugDrawCylinderWire(struct duDebugDraw *dd, float minx, float miny, float minz, float maxx, float maxy, float maxz, unsigned int col, const float lineWidth)
+{
+    duDebugDrawCylinderWire(dd, minx, miny, minz, maxx, maxy, maxz, col, lineWidth);
+}
+
+void DebugDraw::duDebugDrawBoxWire(struct duDebugDraw *dd, float minx, float miny, float minz, float maxx, float maxy, float maxz, unsigned int col, const float lineWidth)
+{
+    duDebugDrawBoxWire(dd, minx, miny, minz, maxx, maxy, maxz, col, lineWidth);
+}
+
+void DebugDraw::duDebugDrawArc(struct duDebugDraw *dd, const float x0, const float y0, const float z0, const float x1, const float y1, const float z1, const float h, const float as0, const float as1, unsigned int col, const float lineWidth)
+{
+    duDebugDrawArc(dd, x0, y0, z0, x1, y1, z1, h, as0, as1, col, lineWidth);
+}
+
+void DebugDraw::duDebugDrawArrow(struct duDebugDraw *dd, const float x0, const float y0, const float z0, const float x1, const float y1, const float z1, const float as0, const float as1, unsigned int col, const float lineWidth)
+{
+    duDebugDrawArrow(dd, x0, y0, z0, x1, y1, z1, as0, as1, col, lineWidth);
+}
+
+void DebugDraw::duDebugDrawCircle(struct duDebugDraw *dd, const float x, const float y, const float z, const float r, unsigned int col, const float lineWidth)
+{
+    duDebugDrawCircle(dd, x, y, z, r, col, lineWidth);
+}
+
+void DebugDraw::duDebugDrawCross(struct duDebugDraw *dd, const float x, const float y, const float z, const float size, unsigned int col, const float lineWidth)
+{
+    duDebugDrawCross(dd, x, y, z, size, col, lineWidth);
+}
+
+void DebugDraw::duDebugDrawBox(struct duDebugDraw *dd, float minx, float miny, float minz, float maxx, float maxy, float maxz, const unsigned int *fcol)
+{
+    duDebugDrawBox(dd, minx, miny, minz, maxx, maxy, maxz, fcol);
+}
+
+void DebugDraw::duDebugDrawCylinder(struct duDebugDraw *dd, float minx, float miny, float minz, float maxx, float maxy, float maxz, unsigned int col)
+{
+    duDebugDrawCylinder(dd, minx, miny, minz, maxx, maxy, maxz, col);
+}
+
+void DebugDraw::duDebugDrawGridXZ(struct duDebugDraw *dd, const float ox, const float oy, const float oz, const int w, const int h, const float size, const unsigned int col, const float lineWidth)
+{
+    duDebugDrawGridXZ(dd, ox, oy, oz, w, h, size, col, lineWidth);
+}
+
+void DebugDraw::duAppendCylinderWire(struct duDebugDraw *dd, float minx, float miny, float minz, float maxx, float maxy, float maxz, unsigned int col)
+{
+    duAppendCylinderWire(dd, minx, miny, minz, maxx, maxy, maxz, col);
+}
+
+void DebugDraw::duAppendBoxWire(struct duDebugDraw *dd, float minx, float miny, float minz, float maxx, float maxy, float maxz, unsigned int col)
+{
+    duAppendBoxWire(dd, minx, miny, minz, maxx, maxy, maxz, col);
+}
+
+void DebugDraw::duAppendBoxPoints(struct duDebugDraw *dd, float minx, float miny, float minz, float maxx, float maxy, float maxz, unsigned int col)
+{
+    duAppendBoxPoints(dd, minx, miny, minz, maxx, maxy, maxz, col);
+}
+
+void DebugDraw::duAppendArc(struct duDebugDraw *dd, const float x0, const float y0, const float z0, const float x1, const float y1, const float z1, const float h, const float as0, const float as1, unsigned int col)
+{
+    duAppendArc(dd, x0, y0, z0, x1, y1, z1, h, as0, as1, col);
+}
+
+void DebugDraw::duAppendArrow(struct duDebugDraw *dd, const float x0, const float y0, const float z0, const float x1, const float y1, const float z1, const float as0, const float as1, unsigned int col)
+{
+    duAppendArrow(dd, x0, y0, z0, x1, y1, z1, as0, as1, col);
+}
+
+void DebugDraw::duAppendCircle(struct duDebugDraw *dd, const float x, const float y, const float z, const float r, unsigned int col)
+{
+    duAppendCircle(dd, x, y, z, r, col);
+}
+
+void DebugDraw::duAppendCross(struct duDebugDraw *dd, const float x, const float y, const float z, const float size, unsigned int col)
+{
+    duAppendCross(dd, x, y, z, size, col);
+}
+
+void DebugDraw::duAppendBox(struct duDebugDraw *dd, float minx, float miny, float minz, float maxx, float maxy, float maxz, const unsigned int *fcol)
+{
+    duAppendBox(dd, minx, miny, minz, maxx, maxy, maxz, fcol);
+}
+
+void DebugDraw::duAppendCylinder(struct duDebugDraw *dd, float minx, float miny, float minz, float maxx, float maxy, float maxz, unsigned int col)
+{
+    duAppendCylinder(dd, minx, miny, minz, maxx, maxy, maxz, col);
+}
