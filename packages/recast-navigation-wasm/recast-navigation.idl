@@ -1212,10 +1212,10 @@ interface DebugDraw {
     unsigned long duRGBAf(float fr, float fg, float fb, float fa);
     unsigned long duIntToCol(long i, long a);
     void duIntToCol(long i, float[] col);
-    inline unsigned long duMultCol(const unsigned long col, const unsigned long d);
-    inline unsigned long duDarkenCol(unsigned long col);
-    inline unsigned long duLerpCol(unsigned long ca, unsigned long cb, unsigned long u);
-    inline unsigned long duTransCol(unsigned long c, unsigned long a);
+    unsigned long duMultCol(const unsigned long col, const unsigned long d);
+    unsigned long duDarkenCol(unsigned long col);
+    unsigned long duLerpCol(unsigned long ca, unsigned long cb, unsigned long u);
+    unsigned long duTransCol(unsigned long c, unsigned long a);
 
     void duCalcBoxColors(unsigned long[] colors, unsigned long colTop, unsigned long colSide);
     void duDebugDrawCylinderWire(duDebugDraw dd, float minx, float miny, float minz, float maxx, float maxy, float maxz, unsigned long col, const float lineWidth);
