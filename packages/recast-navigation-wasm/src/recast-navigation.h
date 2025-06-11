@@ -14,3 +14,4 @@
 #include "./DebugDraw/DebugDraw.h"
 #include "./DebugDraw/RecastDebugDraw.h"
 #include "./DebugDraw/DetourDebugDraw.h"
+#include "./RecastDemo/Sample.h"
