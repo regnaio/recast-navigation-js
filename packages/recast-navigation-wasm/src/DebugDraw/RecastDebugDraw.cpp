@@ -7,7 +7,7 @@ void RecastDebugDraw::debugDrawTriMesh(duDebugDraw* dd, const FloatArray *verts,
 
 void RecastDebugDraw::debugDrawTriMeshNoFlags(duDebugDraw* dd, const FloatArray *verts, int nverts, const IntArray *tris, const FloatArray *normals, int ntris, const float texScale)
 {
-    duDebugDrawTriMesh(dd, verts->data, nverts, tris->data, normals->data, ntris, 0, texScale);
+    duDebugDrawTriMesh(dd, verts->data, nverts, tris->data, normals->data, ntris, nullptr, texScale);
 }
 
 void RecastDebugDraw::debugDrawTriMeshSlope(duDebugDraw* dd, const FloatArray *verts, int nverts, const IntArray *tris, const FloatArray *normals, int ntris, const float walkableSlopeAngle, const float texScale)
