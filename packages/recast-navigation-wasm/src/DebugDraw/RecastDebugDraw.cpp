@@ -5,6 +5,11 @@ void RecastDebugDraw::debugDrawTriMesh(duDebugDraw* dd, const FloatArray *verts,
     duDebugDrawTriMesh(dd, verts->data, nverts, tris->data, normals->data, ntris, flags->data, texScale);
 }
 
+void RecastDebugDraw::debugDrawTriMeshNoFlags(duDebugDraw* dd, const FloatArray *verts, int nverts, const IntArray *tris, const FloatArray *normals, int ntris, const float texScale)
+{
+    duDebugDrawTriMesh(dd, verts->data, nverts, tris->data, normals->data, ntris, 0, texScale);
+}
+
 void RecastDebugDraw::debugDrawTriMeshSlope(duDebugDraw* dd, const FloatArray *verts, int nverts, const IntArray *tris, const FloatArray *normals, int ntris, const float walkableSlopeAngle, const float texScale)
 {
     duDebugDrawTriMeshSlope(dd, verts->data, nverts, tris->data, normals->data, ntris, walkableSlopeAngle, texScale);

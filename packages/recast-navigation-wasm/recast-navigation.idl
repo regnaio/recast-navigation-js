@@ -1255,6 +1255,7 @@ interface RecastDebugDraw {
     void RecastDebugDraw();
 
     void debugDrawTriMesh(duDebugDraw dd, [Const] FloatArray verts, long nverts, [Const] IntArray tris, [Const] FloatArray normals, long ntris, [Const] UnsignedCharArray flags, float texScale);
+    void debugDrawTriMeshNoFlags(duDebugDraw dd, [Const] FloatArray verts, long nverts, [Const] IntArray tris, [Const] FloatArray normals, long ntris, float texScale);
     void debugDrawTriMeshSlope(duDebugDraw dd, [Const] FloatArray verts, long nverts, [Const] IntArray tris, [Const] FloatArray normals, long ntris, float walkableSlopeAngle, float texScale);
 
     void debugDrawHeightfieldSolid(duDebugDraw dd, [Const, Ref] rcHeightfield hf);
