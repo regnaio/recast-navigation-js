@@ -563,7 +563,7 @@ interface TileCache {
 
     void TileCache();
 
-    dtTileCacheObstacle getObstacleByRef(dtObstacleRef ref);
+    [Const] dtTileCacheObstacle getObstacleByRef(dtObstacleRef ref);
     dtObstacleRef getObstacleRef([Const] dtTileCacheObstacle obmin);
 
     boolean init([Const] dtTileCacheParams params, RecastLinearAllocator allocator, RecastFastLZCompressor compressor, [Ref] TileCacheMeshProcess meshProcess);
