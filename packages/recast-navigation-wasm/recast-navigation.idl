@@ -567,6 +567,11 @@ interface TileCache {
     dtObstacleRef getObstacleRef([Const] dtTileCacheObstacle obmin);
 
     boolean init([Const] dtTileCacheParams params, RecastLinearAllocator allocator, RecastFastLZCompressor compressor, [Ref] TileCacheMeshProcess meshProcess);
+
+    dtCompressedTile getTileAt(const long tx, const long ty, const long tlayer);
+	dtCompressedTileRef getTileRef([Const] dtCompressedTile tile)
+	[Const] dtCompressedTile getTileByRef(dtCompressedTileRef ref);
+
     [Value] TileCacheAddTileResult addTile(UnsignedCharArray data, octet flags);
     unsigned long buildNavMeshTile([Const] dtCompressedTileRef ref, NavMesh navMesh);
     unsigned long buildNavMeshTilesAt([Const] long tx, [Const] long ty, NavMesh navMesh);

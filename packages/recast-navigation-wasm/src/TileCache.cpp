@@ -33,6 +33,22 @@ bool TileCache::init(const dtTileCacheParams *params, RecastLinearAllocator *all
     return true;
 };
 
+dtCompressedTile* TileCache::getTileAt(const int tx, const int ty, const int tlayer)
+{
+    return m_tileCache->getTileAt(tx, ty, tlayer);
+}
+
+dtCompressedTileRef* TileCache::getTileRef(const dtCompressedTile* tile) const
+{
+    dtCompressedTileRef ref = m_tileCache->getTileRef(tile);
+    return &ref;
+}
+
+const dtCompressedTile* TileCache::getTileByRef(dtCompressedTileRef *ref) const
+{
+    return m_tileCache->getTileByRef(*ref);
+}
+
 TileCacheAddTileResult TileCache::addTile(UnsignedCharArray *tileCacheData, unsigned char flags)
 {
     TileCacheAddTileResult result;
