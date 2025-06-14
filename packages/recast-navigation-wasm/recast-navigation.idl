@@ -571,7 +571,7 @@ interface TileCache {
     boolean init([Const] dtTileCacheParams params, RecastLinearAllocator allocator, RecastFastLZCompressor compressor, [Ref] TileCacheMeshProcess meshProcess);
 
     dtCompressedTile getTileAt([Const] long tx, [Const] long ty, [Const] long tlayer);
-	dtCompressedTileRef getTileRef([Const] dtCompressedTile tile)
+	dtCompressedTileRef getTileRef([Const] dtCompressedTile tile);
 	[Const] dtCompressedTile getTileByRef(dtCompressedTileRef ref);
 
     [Value] TileCacheAddTileResult addTile(UnsignedCharArray data, octet flags);
