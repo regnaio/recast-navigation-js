@@ -1,5 +1,10 @@
 #include "./TileCache.h"
 
+int TileCache::getTileCount()
+{
+    return m_tileCache->getTileCount();
+}
+
 bool TileCache::init(const dtTileCacheParams *params, RecastLinearAllocator *allocator, RecastFastLZCompressor *compressor, TileCacheMeshProcessJsImpl &meshProcess)
 {
     if (!m_tileCache)

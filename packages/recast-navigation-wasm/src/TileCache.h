@@ -158,6 +158,8 @@ public:
         m_tileCache = dtAllocTileCache();
     }
 
+    int getTileCount();
+
     bool init(const dtTileCacheParams *params, RecastLinearAllocator *allocator, RecastFastLZCompressor *compressor, TileCacheMeshProcessJsImpl &meshProcess);
 
     TileCacheAddTileResult addTile(UnsignedCharArray *data, unsigned char flags);
