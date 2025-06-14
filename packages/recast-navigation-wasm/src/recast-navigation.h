@@ -4,6 +4,7 @@
 #include "./Refs.h"
 #include "./Vec.h"
 #include "./TileCache.h"
+#include "./TileCacheObstacle.h"
 #include "./NavMesh.h"
 #include "./NavMeshQuery.h"
 #include "./Crowd.h"

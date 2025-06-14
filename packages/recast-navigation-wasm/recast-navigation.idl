@@ -556,6 +556,25 @@ enum ObstacleType {
 
 interface dtCompressedTile {
     attribute unsigned long salt;
+
+    attribute unsigned long flags;
+};
+
+interface dtObstacleCylinder {
+    attribute float[] pos;
+    attribute float radius;
+    attribute float height;
+};
+
+interface dtObstacleBox {
+    attribute float[] bmin;
+    attribute float[] bmax;
+};
+
+interface dtObstacleOrientedBox {
+    attribute float[] center;
+    attribute float[] halfExtents;
+    attribute float[] rotAux;
 };
 
 interface dtTileCacheObstacle {
@@ -565,6 +584,16 @@ interface dtTileCacheObstacle {
 	attribute octet ntouched;
 	attribute octet npending;
 };
+
+interface TileCacheObstacle {
+    attribute dtTileCacheObstacle m_tileCacheObstacle;
+
+    void TileCacheObstacle(dtTileCacheObstacle tileCacheObstacle);
+
+    dtObstacleCylinder cylinder();
+    dtObstacleBox box();
+    dtObstacleOrientedBox orientedBox();
+}
 
 interface dtTileCache {
     long getTileCount();
