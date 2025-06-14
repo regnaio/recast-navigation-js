@@ -24,7 +24,7 @@ public:
 
   TileCacheObstacle(dtTileCacheObstacle *tileCacheObstacle) : m_tileCacheObstacle(tileCacheObstacle) {}
 
-  dtObstacleCylinder *cylinder() const;
-  dtObstacleBox *box() const;
-  dtObstacleOrientedBox *orientedBox() const;
+  const dtObstacleCylinder *cylinder() const;
+  const dtObstacleBox *box() const;
+  const dtObstacleOrientedBox *orientedBox() const;
 };

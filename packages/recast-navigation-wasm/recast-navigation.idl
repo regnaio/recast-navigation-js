@@ -590,10 +590,10 @@ interface TileCacheObstacle {
 
     void TileCacheObstacle(dtTileCacheObstacle tileCacheObstacle);
 
-    dtObstacleCylinder cylinder();
-    dtObstacleBox box();
-    dtObstacleOrientedBox orientedBox();
-}
+    [Const] dtObstacleCylinder cylinder();
+    [Const] dtObstacleBox box();
+    [Const] dtObstacleOrientedBox orientedBox();
+};
 
 interface dtTileCache {
     long getTileCount();
