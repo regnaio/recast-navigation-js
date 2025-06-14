@@ -556,6 +556,8 @@ interface dtTileCache {
     
     long getObstacleCount();
     [Const] dtTileCacheObstacle getObstacle([Const] long i);
+
+    void getObstacleBounds([Const] dtTileCacheObstacle ob, float[] bmin, float[] bmax);
 };
 
 interface TileCache {
@@ -568,7 +570,7 @@ interface TileCache {
 
     boolean init([Const] dtTileCacheParams params, RecastLinearAllocator allocator, RecastFastLZCompressor compressor, [Ref] TileCacheMeshProcess meshProcess);
 
-    dtCompressedTile getTileAt(const long tx, const long ty, const long tlayer);
+    dtCompressedTile getTileAt([Const] long tx, [Const] long ty, [Const] long tlayer);
 	dtCompressedTileRef getTileRef([Const] dtCompressedTile tile)
 	[Const] dtCompressedTile getTileByRef(dtCompressedTileRef ref);
 
