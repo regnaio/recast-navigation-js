@@ -605,6 +605,11 @@ interface dtTileCache {
     void getObstacleBounds([Const] dtTileCacheObstacle ob, float[] bmin, float[] bmax);
 };
 
+interface ObstacleBoundsResult {
+    attribute float[] bmin;
+    attribute float[] bmax;
+};
+
 interface TileCache {
     attribute dtTileCache m_tileCache;
 
@@ -626,6 +631,9 @@ interface TileCache {
     [Value] TileCacheAddObstacleResult addCylinderObstacle([Const, Ref] Vec3 position, float radius, float height);
     [Value] TileCacheAddObstacleResult addBoxObstacle([Const, Ref] Vec3 position, [Const, Ref] Vec3 extent, float angle);
     unsigned long removeObstacle(dtObstacleRef obstacle);
+
+    ObstacleBoundsResult getObstacleBounds([Const] dtTileCacheObstacle ob);
+
     void destroy();
 };
 

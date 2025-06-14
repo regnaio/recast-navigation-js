@@ -137,6 +137,15 @@ dtStatus TileCache::removeObstacle(dtObstacleRef *obstacle)
     return status;
 }
 
+ObstacleBoundsResult* TileCache::getObstacleBounds(const struct dtTileCacheObstacle* ob) const
+{
+    ObstacleBoundsResult *result = new ObstacleBoundsResult;
+    
+    m_tileCache->getObstacleBounds(ob, result->bmin, result->bmax);
+
+    return result;
+}
+
 void TileCache::destroy()
 {
     if (m_tileCache)

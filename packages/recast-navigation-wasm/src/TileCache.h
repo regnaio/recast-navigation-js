@@ -148,6 +148,12 @@ struct TileCacheAddObstacleResult
     dtObstacleRef *ref;
 };
 
+struct ObstacleBoundsResult
+{
+    float bmin[3];
+    float bmax[3];
+};
+
 class TileCache
 {
 public:
@@ -180,6 +186,8 @@ public:
     TileCacheAddObstacleResult addBoxObstacle(const Vec3 &position, const Vec3 &extent, float angle);
 
     dtStatus removeObstacle(dtObstacleRef *obstacle);
+
+    ObstacleBoundsResult* getObstacleBounds(const struct dtTileCacheObstacle* ob) const;
 
     void destroy();
 
