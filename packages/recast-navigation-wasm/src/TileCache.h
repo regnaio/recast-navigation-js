@@ -158,9 +158,9 @@ public:
         m_tileCache = dtAllocTileCache();
     }
 
-    // int getTileCount() const;
-
-    // int getObstacleCount() const;
+    const dtTileCacheObstacle* getObstacleByRef(dtObstacleRef *ref);
+	
+	dtObstacleRef* getObstacleRef(const dtTileCacheObstacle* obmin) const;
 
     bool init(const dtTileCacheParams *params, RecastLinearAllocator *allocator, RecastFastLZCompressor *compressor, TileCacheMeshProcessJsImpl &meshProcess);
 

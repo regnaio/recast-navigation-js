@@ -1,14 +1,15 @@
 #include "./TileCache.h"
 
-// int TileCache::getTileCount() const
-// {
-//     return m_tileCache->getTileCount();
-// }
+const dtTileCacheObstacle* TileCache::getObstacleByRef(dtObstacleRef *ref)
+{
+    return m_tileCache->getObstacleByRef(*ref);
+}
 
-// int TileCache::getObstacleCount() const
-// {
-//     return m_tileCache->getObstacleCount();
-// }
+dtObstacleRef* TileCache::getObstacleRef(const dtTileCacheObstacle* obmin) const
+{
+    dtObstacleRef ref = m_tileCache->getObstacleRef(obmin);
+    return &ref;
+}
 
 bool TileCache::init(const dtTileCacheParams *params, RecastLinearAllocator *allocator, RecastFastLZCompressor *compressor, TileCacheMeshProcessJsImpl &meshProcess)
 {
