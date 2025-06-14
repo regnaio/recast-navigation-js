@@ -547,6 +547,8 @@ interface dtTileCache {
 };
 
 interface TileCache {
+    attribute dtTileCache m_tileCache;
+
     void TileCache();
 
     boolean init([Const] dtTileCacheParams params, RecastLinearAllocator allocator, RecastFastLZCompressor compressor, [Ref] TileCacheMeshProcess meshProcess);
