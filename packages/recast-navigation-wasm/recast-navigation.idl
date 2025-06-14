@@ -547,7 +547,7 @@ interface dtCompressedTile {
 
 interface dtTileCacheObstacle {
     attribute unsigned short salt;
-	attribute unsigned octet type;
+	// attribute unsigned octet type;
 };
 
 interface dtTileCache {
@@ -558,6 +558,8 @@ interface dtTileCache {
     [Const] dtTileCacheObstacle getObstacle([Const] long i);
 
     dtTileCacheObstacle getObstacleByRef([Value] dtObstacleRef ref);
+
+    [Value] dtObstacleRef getObstacleRef([Const] dtTileCacheObstacle obmin);
 };
 
 interface TileCache {
