@@ -542,8 +542,12 @@ interface RecastLinearAllocator {
 RecastLinearAllocator implements dtTileCacheAlloc;
 
 interface dtTileCache {
-    [Const] long getTileCount();
-    [Const] long getObstacleCount();
+    long getTileCount();
+    [Const] dtCompressedTile getTile([Const] long i);
+    
+    long getObstacleCount();
+    [Const] dtTileCacheObstacle getObstacle([Const] long i);
+
 };
 
 interface TileCache {
