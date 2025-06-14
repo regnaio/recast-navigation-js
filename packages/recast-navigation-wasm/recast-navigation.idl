@@ -541,11 +541,14 @@ interface RecastLinearAllocator {
 };
 RecastLinearAllocator implements dtTileCacheAlloc;
 
+interface dtTileCache {
+    [Const] long getTileCount();
+    [Const] long getObstacleCount();
+};
+
 interface TileCache {
     void TileCache();
 
-    [Const] long getTileCount();
-    [Const] long getObstacleCount();
     boolean init([Const] dtTileCacheParams params, RecastLinearAllocator allocator, RecastFastLZCompressor compressor, [Ref] TileCacheMeshProcess meshProcess);
     [Value] TileCacheAddTileResult addTile(UnsignedCharArray data, octet flags);
     unsigned long buildNavMeshTile([Const] dtCompressedTileRef ref, NavMesh navMesh);
