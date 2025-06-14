@@ -541,6 +541,25 @@ interface RecastLinearAllocator {
 };
 RecastLinearAllocator implements dtTileCacheAlloc;
 
+interface dtCompressedTile {
+    attribute unsigned long salt;
+    attribute long dataSize;
+    attribute octet[] data;
+};
+
+interface dtTileCacheObstacle {
+    void dtTileCacheObstacle();
+
+    attribute dtObstacleRef ref;
+    attribute float[] pos;
+    attribute float radius;
+    attribute float height;
+    attribute octet flags;
+    attribute long state;
+    attribute long ntouched;
+    attribute long npending;
+};
+
 interface dtTileCache {
     long getTileCount();
     [Const] dtCompressedTile getTile([Const] long i);
