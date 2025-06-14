@@ -541,6 +541,19 @@ interface RecastLinearAllocator {
 };
 RecastLinearAllocator implements dtTileCacheAlloc;
 
+enum ObstacleState {
+    "ObstacleState::DT_OBSTACLE_EMPTY",
+    "ObstacleState::DT_OBSTACLE_PROCESSING",
+    "ObstacleState::DT_OBSTACLE_PROCESSED",
+    "ObstacleState::DT_OBSTACLE_REMOVING"
+};
+
+enum ObstacleType {
+    "ObstacleType::DT_OBSTACLE_CYLINDER",
+    "ObstacleType::DT_OBSTACLE_BOX",
+    "ObstacleType::DT_OBSTACLE_ORIENTED_BOX"
+};
+
 interface dtCompressedTile {
     attribute unsigned long salt;
 };
