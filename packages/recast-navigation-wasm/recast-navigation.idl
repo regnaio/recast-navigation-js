@@ -560,7 +560,10 @@ interface dtCompressedTile {
 
 interface dtTileCacheObstacle {
     attribute unsigned short salt;
-	// attribute unsigned octet type;
+	attribute octet type;
+	attribute octet state;
+	attribute octet ntouched;
+	attribute octet npending;
 };
 
 interface dtTileCache {
