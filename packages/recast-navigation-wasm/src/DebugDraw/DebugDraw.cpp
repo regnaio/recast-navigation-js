@@ -42,7 +42,7 @@ void DebugDraw::end()
 
 unsigned int DebugDraw::RGBA(int r, int g, int b, int a)
 {
-    duRGBA(r, g, b, a);
+    return duRGBA(r, g, b, a);
 }
 
 unsigned int DebugDraw::RGBAf(float fr, float fg, float fb, float fa)
