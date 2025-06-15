@@ -2,8 +2,6 @@
 
 #include "Sample_TempObstacles.h"
 
-#include "../TileCache.h"
-
 static bool isectSegAABB(const float *sp, const float *sq,
                          const float *amin, const float *amax,
                          float &tmin, float &tmax)

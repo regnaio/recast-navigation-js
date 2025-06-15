@@ -1,5 +1,7 @@
 #include "../recastnavigation/RecastDemo/Include/Sample_TempObstacles.h"
 
+#include "../TileCache.h"
+
 class SampleTempObstaclesUtils
 {
   static bool isectSegAABBCopy(const float *sp, const float *sq,
