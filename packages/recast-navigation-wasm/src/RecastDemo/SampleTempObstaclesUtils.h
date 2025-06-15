@@ -2,6 +2,8 @@
 
 #include "../TileCache.h"
 
+#include "Sample_TempObstacles.cpp"
+
 class SampleTempObstaclesUtils
 {
   static bool isectSegAABBCopy(const float *sp, const float *sq,

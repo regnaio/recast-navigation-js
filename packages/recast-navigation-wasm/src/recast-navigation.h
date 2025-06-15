@@ -18,4 +18,4 @@
 // #include "./RecastDemo/Sample.h"
 // #include "./RecastDemo/Sample_SoloMesh.h"
 // #include "./RecastDemo/Sample_TileMesh.h"
-#include "./RecastDemo/Sample_TempObstacles.h"
+#include "./RecastDemo/SampleTempObstaclesUtils.h"
