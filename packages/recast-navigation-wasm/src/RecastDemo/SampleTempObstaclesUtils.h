@@ -6,6 +6,7 @@
 
 class SampleTempObstaclesUtils
 {
+public:
   static bool isectSegAABBCopy(const float *sp, const float *sq,
                                const float *amin, const float *amax)
   {
