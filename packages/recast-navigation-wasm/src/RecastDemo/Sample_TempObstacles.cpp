@@ -4,7 +4,7 @@
 
 #include "../TileCache.h"
 
-static bool vendorIsectSegAABB(const float *sp, const float *sq,
+static bool isectSegAABB(const float *sp, const float *sq,
                          const float *amin, const float *amax,
                          float &tmin, float &tmax)
 {
@@ -47,7 +47,7 @@ static bool vendorIsectSegAABB(const float *sp, const float *sq,
   return true;
 }
 
-dtObstacleRef vendorHitTestObstacle(const dtTileCache *tc, const float *sp, const float *sq)
+dtObstacleRef hitTestObstacle(const dtTileCache *tc, const float *sp, const float *sq)
 {
   float tmin = FLT_MAX;
   const dtTileCacheObstacle *obmin = 0;
@@ -74,16 +74,16 @@ dtObstacleRef vendorHitTestObstacle(const dtTileCache *tc, const float *sp, cons
 
 class SampleTempObstacles
 {
-  static bool isectSegAABB(const float *sp, const float *sq,
+  static bool isectSegAABBCopy(const float *sp, const float *sq,
                            const float *amin, const float *amax)
   {
     float tmin, tmax;
-    return vendorIsectSegAABB(sp, sq, amin, amax, tmin, tmax);
+    return isectSegAABB(sp, sq, amin, amax, tmin, tmax);
   }
 
-  static dtObstacleRef *hitTestObstacle(const dtTileCache *tc, const float *sp, const float *sq)
+  static dtObstacleRef *hitTestObstacleCopy(const dtTileCache *tc, const float *sp, const float *sq)
   {
-    dtObstacleRef ref = vendorHitTestObstacle(tc, sp, sq);
+    dtObstacleRef ref = hitTestObstacle(tc, sp, sq);
     return &ref;
   }
 };
