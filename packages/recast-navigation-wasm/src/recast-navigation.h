@@ -15,4 +15,7 @@
 #include "./DebugDraw/DebugDraw.h"
 #include "./DebugDraw/RecastDebugDraw.h"
 #include "./DebugDraw/DetourDebugDraw.h"
-#include "./RecastDemo/Sample.h"
+// #include "./RecastDemo/Sample.h"
+// #include "./RecastDemo/Sample_SoloMesh.h"
+// #include "./RecastDemo/Sample_TileMesh.h"
+#include "./RecastDemo/Sample_TempObstacles.h"
