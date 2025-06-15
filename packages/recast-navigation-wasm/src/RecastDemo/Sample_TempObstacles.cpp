@@ -4,7 +4,7 @@
 
 #include "../TileCache.h"
 
-bool isectSegAABB(const float *sp, const float *sq,
+static bool vendorIsectSegAABB2(const float *sp, const float *sq,
                          const float *amin, const float *amax,
                          float &tmin, float &tmax)
 {
@@ -47,7 +47,7 @@ bool isectSegAABB(const float *sp, const float *sq,
   return true;
 }
 
-dtObstacleRef hitTestObstacle(const dtTileCache *tc, const float *sp, const float *sq)
+dtObstacleRef vendorHitTestObstacle(const dtTileCache *tc, const float *sp, const float *sq)
 {
   float tmin = FLT_MAX;
   const dtTileCacheObstacle *obmin = 0;
@@ -78,12 +78,12 @@ class SampleTempObstacles
                            const float *amin, const float *amax)
   {
     float tmin, tmax;
-    return ::isectSegAABB(sp, sq, amin, amax, tmin, tmax);
+    return vendorIsectSegAABB(sp, sq, amin, amax, tmin, tmax);
   }
 
   static dtObstacleRef *hitTestObstacle(const dtTileCache *tc, const float *sp, const float *sq)
   {
-    dtObstacleRef ref = ::hitTestObstacle(tc, sp, sq);
+    dtObstacleRef ref = vendorHitTestObstacle(tc, sp, sq);
     return &ref;
   }
 };
