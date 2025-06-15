@@ -4,7 +4,7 @@
 
 #include "../TileCache.h"
 
-static bool vendorIsectSegAABB2(const float *sp, const float *sq,
+static bool vendorIsectSegAABB(const float *sp, const float *sq,
                          const float *amin, const float *amax,
                          float &tmin, float &tmax)
 {
