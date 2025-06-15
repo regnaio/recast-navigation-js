@@ -72,7 +72,7 @@ dtObstacleRef hitTestObstacle(const dtTileCache *tc, const float *sp, const floa
   return tc->getObstacleRef(obmin);
 }
 
-class Sample_TempObstacles
+class SampleTempObstacles
 {
   static bool isectSegAABB(const float *sp, const float *sq,
                            const float *amin, const float *amax)
