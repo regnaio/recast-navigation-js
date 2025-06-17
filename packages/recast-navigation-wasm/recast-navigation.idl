@@ -652,34 +652,34 @@ enum dtTileFlags {
 interface Detour {
     void Detour();
 
-    attribute long FAILURE;
-    attribute long SUCCESS;
-    attribute long IN_PROGRESS;
-    attribute long STATUS_DETAIL_MASK;
-    attribute long WRONG_MAGIC;
-    attribute long WRONG_VERSION;
-    attribute long OUT_OF_MEMORY;
-    attribute long INVALID_PARAM;
-    attribute long BUFFER_TOO_SMALL;
-    attribute long OUT_OF_NODES;
-    attribute long PARTIAL_RESULT;
-    attribute long ALREADY_OCCUPIED;
+    static attribute unsigned long FAILURE;
+    static attribute unsigned long SUCCESS;
+    static attribute unsigned long IN_PROGRESS;
+    static attribute unsigned long STATUS_DETAIL_MASK;
+    static attribute unsigned long WRONG_MAGIC;
+    static attribute unsigned long WRONG_VERSION;
+    static attribute unsigned long OUT_OF_MEMORY;
+    static attribute unsigned long INVALID_PARAM;
+    static attribute unsigned long BUFFER_TOO_SMALL;
+    static attribute unsigned long OUT_OF_NODES;
+    static attribute unsigned long PARTIAL_RESULT;
+    static attribute unsigned long ALREADY_OCCUPIED;
 
-    attribute long VERTS_PER_POLYGON;
-    attribute long NAVMESH_MAGIC;
-    attribute long NAVMESH_VERSION;
-    attribute long NAVMESH_STATE_MAGIC;
-    attribute long NAVMESH_STATE_VERSION;
+    static attribute long VERTS_PER_POLYGON;
+    static attribute long NAVMESH_MAGIC;
+    static attribute long NAVMESH_VERSION;
+    static attribute long NAVMESH_STATE_MAGIC;
+    static attribute long NAVMESH_STATE_VERSION;
 
-    attribute long TILECACHE_MAGIC;
-    attribute long TILECACHE_VERSION;
-    attribute octet TILECACHE_NULL_AREA;
-    attribute octet TILECACHE_WALKABLE_AREA;
-    attribute unsigned short TILECACHE_NULL_IDX;
+    static attribute long TILECACHE_MAGIC;
+    static attribute long TILECACHE_VERSION;
+    static attribute octet TILECACHE_NULL_AREA;
+    static attribute octet TILECACHE_WALKABLE_AREA;
+    static attribute unsigned short TILECACHE_NULL_IDX;
 
-    attribute unsigned long NULL_LINK;
-    attribute unsigned short EXT_LINK;
-    attribute unsigned long OFFMESH_CON_BIDIR;
+    static attribute unsigned long NULL_LINK;
+    static attribute unsigned short EXT_LINK;
+    static attribute unsigned long OFFMESH_CON_BIDIR;
 
     boolean statusSucceed(unsigned long status);
     boolean statusFailed(unsigned long status);

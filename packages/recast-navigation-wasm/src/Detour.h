@@ -10,34 +10,34 @@
 class Detour
 {
 public:
-    int FAILURE = DT_FAILURE;
-    int SUCCESS = DT_SUCCESS;
-    int IN_PROGRESS = DT_IN_PROGRESS;
-    int STATUS_DETAIL_MASK = DT_STATUS_DETAIL_MASK;
-    int WRONG_MAGIC = DT_WRONG_MAGIC;
-    int WRONG_VERSION = DT_WRONG_VERSION;
-    int OUT_OF_MEMORY = DT_OUT_OF_MEMORY;
-    int INVALID_PARAM = DT_INVALID_PARAM;
-    int BUFFER_TOO_SMALL = DT_BUFFER_TOO_SMALL;
-    int OUT_OF_NODES = DT_OUT_OF_NODES;
-    int PARTIAL_RESULT = DT_PARTIAL_RESULT;
-    int ALREADY_OCCUPIED = DT_ALREADY_OCCUPIED;
+    static const unsigned int FAILURE = DT_FAILURE;
+    static const unsigned int SUCCESS = DT_SUCCESS;
+    static const unsigned int IN_PROGRESS = DT_IN_PROGRESS;
+    static const unsigned int STATUS_DETAIL_MASK = DT_STATUS_DETAIL_MASK;
+    static const unsigned int WRONG_MAGIC = DT_WRONG_MAGIC;
+    static const unsigned int WRONG_VERSION = DT_WRONG_VERSION;
+    static const unsigned int OUT_OF_MEMORY = DT_OUT_OF_MEMORY;
+    static const unsigned int INVALID_PARAM = DT_INVALID_PARAM;
+    static const unsigned int BUFFER_TOO_SMALL = DT_BUFFER_TOO_SMALL;
+    static const unsigned int OUT_OF_NODES = DT_OUT_OF_NODES;
+    static const unsigned int PARTIAL_RESULT = DT_PARTIAL_RESULT;
+    static const unsigned int ALREADY_OCCUPIED = DT_ALREADY_OCCUPIED;
 
-    int VERTS_PER_POLYGON = DT_VERTS_PER_POLYGON;
-    int NAVMESH_MAGIC = DT_NAVMESH_MAGIC;
-    int NAVMESH_VERSION = DT_NAVMESH_VERSION;
-    int NAVMESH_STATE_MAGIC = DT_NAVMESH_STATE_MAGIC;
-    int NAVMESH_STATE_VERSION = DT_NAVMESH_STATE_VERSION;
+    static const int VERTS_PER_POLYGON = DT_VERTS_PER_POLYGON;
+    static const int NAVMESH_MAGIC = DT_NAVMESH_MAGIC;
+    static const int NAVMESH_VERSION = DT_NAVMESH_VERSION;
+    static const int NAVMESH_STATE_MAGIC = DT_NAVMESH_STATE_MAGIC;
+    static const int NAVMESH_STATE_VERSION = DT_NAVMESH_STATE_VERSION;
 
-    int TILECACHE_MAGIC = DT_TILECACHE_MAGIC;
-    int TILECACHE_VERSION = DT_TILECACHE_VERSION;
-    unsigned char TILECACHE_NULL_AREA = DT_TILECACHE_NULL_AREA;
-    unsigned char TILECACHE_WALKABLE_AREA = DT_TILECACHE_WALKABLE_AREA;
-    unsigned short TILECACHE_NULL_IDX = DT_TILECACHE_NULL_IDX;
+    static const int TILECACHE_MAGIC = DT_TILECACHE_MAGIC;
+    static const int TILECACHE_VERSION = DT_TILECACHE_VERSION;
+    static const unsigned char TILECACHE_NULL_AREA = DT_TILECACHE_NULL_AREA;
+    static const unsigned char TILECACHE_WALKABLE_AREA = DT_TILECACHE_WALKABLE_AREA;
+    static const unsigned short TILECACHE_NULL_IDX = DT_TILECACHE_NULL_IDX;
 
-    unsigned int NULL_LINK = DT_NULL_LINK;
-    unsigned short EXT_LINK = DT_EXT_LINK;
-    unsigned int OFFMESH_CON_BIDIR = DT_OFFMESH_CON_BIDIR;
+    static const unsigned int NULL_LINK = DT_NULL_LINK;
+    static const unsigned short EXT_LINK = DT_EXT_LINK;
+    static const unsigned int OFFMESH_CON_BIDIR = DT_OFFMESH_CON_BIDIR;
 
     bool statusSucceed(dtStatus status)
     {
