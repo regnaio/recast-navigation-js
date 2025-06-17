@@ -162,7 +162,7 @@ NavMeshImporterResult NavMeshImporter::importNavMesh(NavMeshExport *navMeshExpor
 
             if (addTileResult.tileRef)
             {
-                tileCache->buildNavMeshTile(&addTileResult.tileRef, navMesh);
+                tileCache->buildNavMeshTile(addTileResult.tileRef, navMesh);
             }
         }
 
