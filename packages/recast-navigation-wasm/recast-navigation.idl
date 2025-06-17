@@ -511,7 +511,7 @@ interface TileCacheUpdateResult {
 
 interface TileCacheAddObstacleResult {
     attribute unsigned long status;
-    attribute dtObstacleRef ref;
+    attribute unsigned long ref;
 };
 
 interface dtTileCacheCompressor {
