@@ -145,7 +145,7 @@ struct TileCacheUpdateResult
 struct TileCacheAddObstacleResult
 {
     unsigned int status;
-    dtObstacleRef *ref;
+    dtObstacleRef ref;
 };
 
 struct ObstacleBoundsResult
@@ -164,13 +164,13 @@ public:
         m_tileCache = dtAllocTileCache();
     }
 
-    const dtTileCacheObstacle* getObstacleByRef(dtObstacleRef *ref);
-	dtObstacleRef* getObstacleRef(const dtTileCacheObstacle* obmin) const;
+    const dtTileCacheObstacle* getObstacleByRef(dtObstacleRef ref);
+	dtObstacleRef getObstacleRef(const dtTileCacheObstacle* obmin) const;
 
     bool init(const dtTileCacheParams *params, RecastLinearAllocator *allocator, RecastFastLZCompressor *compressor, TileCacheMeshProcessJsImpl &meshProcess);
 
     dtCompressedTile* getTileAt(const int tx, const int ty, const int tlayer);
-	dtCompressedTileRef* getTileRef(const dtCompressedTile* tile) const;
+	dtCompressedTileRef getTileRef(const dtCompressedTile* tile) const;
 	const dtCompressedTile* getTileByRef(dtCompressedTileRef *ref) const;
 
     TileCacheAddTileResult addTile(UnsignedCharArray *data, unsigned char flags);
@@ -185,7 +185,7 @@ public:
 
     TileCacheAddObstacleResult addBoxObstacle(const Vec3 &position, const Vec3 &extent, float angle);
 
-    dtStatus removeObstacle(dtObstacleRef *obstacle);
+    dtStatus removeObstacle(dtObstacleRef obstacle);
 
     ObstacleBoundsResult* getObstacleBounds(const struct dtTileCacheObstacle* ob) const;
 
