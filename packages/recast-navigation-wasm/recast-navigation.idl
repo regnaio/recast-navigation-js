@@ -652,34 +652,34 @@ enum dtTileFlags {
 interface Detour {
     void Detour();
 
-    static attribute unsigned long FAILURE;
-    static attribute unsigned long SUCCESS;
-    static attribute unsigned long IN_PROGRESS;
-    static attribute unsigned long STATUS_DETAIL_MASK;
-    static attribute unsigned long WRONG_MAGIC;
-    static attribute unsigned long WRONG_VERSION;
-    static attribute unsigned long OUT_OF_MEMORY;
-    static attribute unsigned long INVALID_PARAM;
-    static attribute unsigned long BUFFER_TOO_SMALL;
-    static attribute unsigned long OUT_OF_NODES;
-    static attribute unsigned long PARTIAL_RESULT;
-    static attribute unsigned long ALREADY_OCCUPIED;
+    static readonly attribute unsigned long FAILURE;
+    static readonly attribute unsigned long SUCCESS;
+    static readonly attribute unsigned long IN_PROGRESS;
+    static readonly attribute unsigned long STATUS_DETAIL_MASK;
+    static readonly attribute unsigned long WRONG_MAGIC;
+    static readonly attribute unsigned long WRONG_VERSION;
+    static readonly attribute unsigned long OUT_OF_MEMORY;
+    static readonly attribute unsigned long INVALID_PARAM;
+    static readonly attribute unsigned long BUFFER_TOO_SMALL;
+    static readonly attribute unsigned long OUT_OF_NODES;
+    static readonly attribute unsigned long PARTIAL_RESULT;
+    static readonly attribute unsigned long ALREADY_OCCUPIED;
 
-    static attribute long VERTS_PER_POLYGON;
-    static attribute long NAVMESH_MAGIC;
-    static attribute long NAVMESH_VERSION;
-    static attribute long NAVMESH_STATE_MAGIC;
-    static attribute long NAVMESH_STATE_VERSION;
+    static readonly attribute long VERTS_PER_POLYGON;
+    static readonly attribute long NAVMESH_MAGIC;
+    static readonly attribute long NAVMESH_VERSION;
+    static readonly attribute long NAVMESH_STATE_MAGIC;
+    static readonly attribute long NAVMESH_STATE_VERSION;
 
-    static attribute long TILECACHE_MAGIC;
-    static attribute long TILECACHE_VERSION;
-    static attribute octet TILECACHE_NULL_AREA;
-    static attribute octet TILECACHE_WALKABLE_AREA;
-    static attribute unsigned short TILECACHE_NULL_IDX;
+    static readonly attribute long TILECACHE_MAGIC;
+    static readonly attribute long TILECACHE_VERSION;
+    static readonly attribute octet TILECACHE_NULL_AREA;
+    static readonly attribute octet TILECACHE_WALKABLE_AREA;
+    static readonly attribute unsigned short TILECACHE_NULL_IDX;
 
-    static attribute unsigned long NULL_LINK;
-    static attribute unsigned short EXT_LINK;
-    static attribute unsigned long OFFMESH_CON_BIDIR;
+    static readonly attribute unsigned long NULL_LINK;
+    static readonly attribute unsigned short EXT_LINK;
+    static readonly attribute unsigned long OFFMESH_CON_BIDIR;
 
     boolean statusSucceed(unsigned long status);
     boolean statusFailed(unsigned long status);
