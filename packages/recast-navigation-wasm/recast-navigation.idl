@@ -154,9 +154,9 @@ interface dtNavMeshCreateParams {
     attribute boolean buildBvTree;
 };
 
-// interface dtObstacleRef {
+interface dtObstacleRef {
 
-// };
+};
 
 interface dtCompressedTileRef {
 
@@ -615,13 +615,13 @@ interface TileCache {
 
     void TileCache();
 
-    [Const] dtTileCacheObstacle getObstacleByRef(unsigned long ref);
-    unsigned long getObstacleRef([Const] dtTileCacheObstacle obmin);
+    [Const] dtTileCacheObstacle getObstacleByRef(dtObstacleRef ref);
+    dtObstacleRef getObstacleRef([Const] dtTileCacheObstacle obmin);
 
     boolean init([Const] dtTileCacheParams params, RecastLinearAllocator allocator, RecastFastLZCompressor compressor, [Ref] TileCacheMeshProcess meshProcess);
 
     dtCompressedTile getTileAt([Const] long tx, [Const] long ty, [Const] long tlayer);
-	unsigned long getTileRef([Const] dtCompressedTile tile);
+	dtCompressedTileRef getTileRef([Const] dtCompressedTile tile);
 	[Const] dtCompressedTile getTileByRef(dtCompressedTileRef ref);
 
     [Value] TileCacheAddTileResult addTile(UnsignedCharArray data, octet flags);
@@ -630,7 +630,7 @@ interface TileCache {
     [Value] TileCacheUpdateResult update(NavMesh navMesh);
     [Value] TileCacheAddObstacleResult addCylinderObstacle([Const, Ref] Vec3 position, float radius, float height);
     [Value] TileCacheAddObstacleResult addBoxObstacle([Const, Ref] Vec3 position, [Const, Ref] Vec3 extent, float angle);
-    unsigned long removeObstacle(unsigned long obstacle);
+    unsigned long removeObstacle(dtObstacleRef obstacle);
 
     ObstacleBoundsResult getObstacleBounds([Const] dtTileCacheObstacle ob);
 
@@ -1407,5 +1407,5 @@ enum SamplePartitionType {
 
 interface SampleTempObstaclesUtils {
     static boolean isectSegAABBCopy([Const] float[] sp, [Const] float[] sq, [Const] float[] amin, [Const] float[] amax);
-    static unsigned long hitTestObstacleCopy([Const] dtTileCache tc, [Const] float[] sp, [Const] float[] sq);
+    static dtObstacleRef hitTestObstacleCopy([Const] dtTileCache tc, [Const] float[] sp, [Const] float[] sq);
 };

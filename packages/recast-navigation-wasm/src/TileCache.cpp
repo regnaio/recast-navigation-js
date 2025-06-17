@@ -1,14 +1,14 @@
 #include "./TileCache.h"
 
-const dtTileCacheObstacle* TileCache::getObstacleByRef(dtObstacleRef ref)
+const dtTileCacheObstacle* TileCache::getObstacleByRef(dtObstacleRef *ref)
 {
-    return m_tileCache->getObstacleByRef(ref);
+    return m_tileCache->getObstacleByRef(*ref);
 }
 
-dtObstacleRef TileCache::getObstacleRef(const dtTileCacheObstacle* obmin) const
+dtObstacleRef* TileCache::getObstacleRef(const dtTileCacheObstacle* obmin) const
 {
     dtObstacleRef ref = m_tileCache->getObstacleRef(obmin);
-    return ref;
+    return &ref;
 }
 
 bool TileCache::init(const dtTileCacheParams *params, RecastLinearAllocator *allocator, RecastFastLZCompressor *compressor, TileCacheMeshProcessJsImpl &meshProcess)
@@ -38,10 +38,10 @@ dtCompressedTile* TileCache::getTileAt(const int tx, const int ty, const int tla
     return m_tileCache->getTileAt(tx, ty, tlayer);
 }
 
-dtCompressedTileRef TileCache::getTileRef(const dtCompressedTile* tile) const
+dtCompressedTileRef* TileCache::getTileRef(const dtCompressedTile* tile) const
 {
     dtCompressedTileRef ref = m_tileCache->getTileRef(tile);
-    return ref;
+    return &ref;
 }
 
 const dtCompressedTile* TileCache::getTileByRef(dtCompressedTileRef *ref) const
@@ -93,7 +93,7 @@ TileCacheAddObstacleResult TileCache::addCylinderObstacle(const Vec3 &position, 
     
     m_obstacles.push_back(ref);
 
-    result.ref = m_obstacles.back();
+    result.ref = &m_obstacles.back();
 
     return result;
 }
@@ -114,21 +114,21 @@ TileCacheAddObstacleResult TileCache::addBoxObstacle(const Vec3 &position, const
 
     m_obstacles.push_back(ref);
 
-    result.ref = m_obstacles.back();
+    result.ref = &m_obstacles.back();
 
     return result;
 }
 
-dtStatus TileCache::removeObstacle(dtObstacleRef obstacle)
+dtStatus TileCache::removeObstacle(dtObstacleRef *obstacle)
 {
-    if (!m_tileCache || !obstacle /* || *obstacle == -1 */)
+    if (!m_tileCache || !obstacle || *obstacle == -1)
     {
         return DT_FAILURE;
     }
 
-    dtStatus status = m_tileCache->removeObstacle(obstacle);
+    dtStatus status = m_tileCache->removeObstacle(*obstacle);
 
-    auto iter = std::find(m_obstacles.begin(), m_obstacles.end(), obstacle);
+    auto iter = std::find(m_obstacles.begin(), m_obstacles.end(), *obstacle);
     if (iter != m_obstacles.end())
     {
         m_obstacles.erase(iter);
