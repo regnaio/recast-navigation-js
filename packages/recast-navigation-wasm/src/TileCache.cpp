@@ -44,9 +44,9 @@ dtCompressedTileRef TileCache::getTileRef(const dtCompressedTile* tile) const
     return ref;
 }
 
-const dtCompressedTile* TileCache::getTileByRef(dtCompressedTileRef *ref) const
+const dtCompressedTile* TileCache::getTileByRef(dtCompressedTileRef ref) const
 {
-    return m_tileCache->getTileByRef(*ref);
+    return m_tileCache->getTileByRef(ref);
 }
 
 TileCacheAddTileResult TileCache::addTile(UnsignedCharArray *tileCacheData, unsigned char flags)

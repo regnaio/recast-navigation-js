@@ -171,7 +171,7 @@ public:
 
     dtCompressedTile* getTileAt(const int tx, const int ty, const int tlayer);
 	dtCompressedTileRef getTileRef(const dtCompressedTile* tile) const;
-	const dtCompressedTile* getTileByRef(dtCompressedTileRef *ref) const;
+	const dtCompressedTile* getTileByRef(dtCompressedTileRef ref) const;
 
     TileCacheAddTileResult addTile(UnsignedCharArray *data, unsigned char flags);
 
