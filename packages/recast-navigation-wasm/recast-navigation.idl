@@ -952,15 +952,15 @@ interface RecastCalcGridSizeResult {
 interface Recast {
     void Recast();
     
-    attribute unsigned short BORDER_REG;
-    attribute unsigned short MULTIPLE_REGS;
-    attribute long BORDER_VERTEX;
-    attribute long AREA_BORDER;
-    attribute long CONTOUR_REG_MASK;
-    attribute unsigned short MESH_NULL_IDX;
-    attribute octet NULL_AREA;
-    attribute octet WALKABLE_AREA;
-    attribute long NOT_CONNECTED;
+    static readonly attribute unsigned short BORDER_REG;
+    static readonly attribute unsigned short MULTIPLE_REGS;
+    static readonly attribute long BORDER_VERTEX;
+    static readonly attribute long AREA_BORDER;
+    static readonly attribute long CONTOUR_REG_MASK;
+    static readonly attribute unsigned short MESH_NULL_IDX;
+    static readonly attribute octet NULL_AREA;
+    static readonly attribute octet WALKABLE_AREA;
+    static readonly attribute long NOT_CONNECTED;
 
     RecastCalcBoundsResult calcBounds([Const] FloatArray verts, long nv);
 

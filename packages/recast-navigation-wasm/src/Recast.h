@@ -85,15 +85,15 @@ public:
 class Recast
 {
 public:
-    unsigned short BORDER_REG = RC_BORDER_REG;
-    unsigned short MULTIPLE_REGS = RC_MULTIPLE_REGS;
-    int BORDER_VERTEX = RC_BORDER_VERTEX;
-    int AREA_BORDER = RC_AREA_BORDER;
-    int CONTOUR_REG_MASK = RC_CONTOUR_REG_MASK;
-    unsigned short MESH_NULL_IDX = RC_MESH_NULL_IDX;
-    unsigned char NULL_AREA = RC_NULL_AREA;
-    unsigned char WALKABLE_AREA = RC_WALKABLE_AREA;
-    int NOT_CONNECTED = RC_NOT_CONNECTED;
+    static const unsigned short BORDER_REG = RC_BORDER_REG;
+    static const unsigned short MULTIPLE_REGS = RC_MULTIPLE_REGS;
+    static const int BORDER_VERTEX = RC_BORDER_VERTEX;
+    static const int AREA_BORDER = RC_AREA_BORDER;
+    static const int CONTOUR_REG_MASK = RC_CONTOUR_REG_MASK;
+    static const unsigned short MESH_NULL_IDX = RC_MESH_NULL_IDX;
+    static const unsigned char NULL_AREA = RC_NULL_AREA;
+    static const unsigned char WALKABLE_AREA = RC_WALKABLE_AREA;
+    static const int NOT_CONNECTED = RC_NOT_CONNECTED;
 
     RecastCalcBoundsResult *calcBounds(const FloatArray *verts, int nv)
     {
