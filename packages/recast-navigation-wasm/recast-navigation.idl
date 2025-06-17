@@ -616,12 +616,12 @@ interface TileCache {
     void TileCache();
 
     [Const] dtTileCacheObstacle getObstacleByRef(dtObstacleRef ref);
-    unsigned long getObstacleRef([Const] dtTileCacheObstacle obmin);
+    dtObstacleRef getObstacleRef([Const] dtTileCacheObstacle obmin);
 
     boolean init([Const] dtTileCacheParams params, RecastLinearAllocator allocator, RecastFastLZCompressor compressor, [Ref] TileCacheMeshProcess meshProcess);
 
     dtCompressedTile getTileAt([Const] long tx, [Const] long ty, [Const] long tlayer);
-	unsigned long getTileRef([Const] dtCompressedTile tile);
+	dtCompressedTileRef getTileRef([Const] dtCompressedTile tile);
 	[Const] dtCompressedTile getTileByRef(dtCompressedTileRef ref);
 
     [Value] TileCacheAddTileResult addTile(UnsignedCharArray data, octet flags);
@@ -1407,5 +1407,5 @@ enum SamplePartitionType {
 
 interface SampleTempObstaclesUtils {
     static boolean isectSegAABBCopy([Const] float[] sp, [Const] float[] sq, [Const] float[] amin, [Const] float[] amax);
-    static unsigned long hitTestObstacleCopy([Const] dtTileCache tc, [Const] float[] sp, [Const] float[] sq);
+    static dtObstacleRef hitTestObstacleCopy([Const] dtTileCache tc, [Const] float[] sp, [Const] float[] sq);
 };

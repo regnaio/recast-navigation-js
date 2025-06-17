@@ -14,9 +14,9 @@ public:
     return isectSegAABB(sp, sq, amin, amax, tmin, tmax);
   }
 
-  static dtObstacleRef hitTestObstacleCopy(const dtTileCache *tc, const float *sp, const float *sq)
+  static dtObstacleRef *hitTestObstacleCopy(const dtTileCache *tc, const float *sp, const float *sq)
   {
     dtObstacleRef ref = hitTestObstacle(tc, sp, sq);
-    return ref;
+    return &ref;
   }
 };

@@ -165,12 +165,12 @@ public:
     }
 
     const dtTileCacheObstacle* getObstacleByRef(dtObstacleRef *ref);
-	dtObstacleRef getObstacleRef(const dtTileCacheObstacle* obmin) const;
+	dtObstacleRef* getObstacleRef(const dtTileCacheObstacle* obmin) const;
 
     bool init(const dtTileCacheParams *params, RecastLinearAllocator *allocator, RecastFastLZCompressor *compressor, TileCacheMeshProcessJsImpl &meshProcess);
 
     dtCompressedTile* getTileAt(const int tx, const int ty, const int tlayer);
-	dtCompressedTileRef getTileRef(const dtCompressedTile* tile) const;
+	dtCompressedTileRef* getTileRef(const dtCompressedTile* tile) const;
 	const dtCompressedTile* getTileByRef(dtCompressedTileRef *ref) const;
 
     TileCacheAddTileResult addTile(UnsignedCharArray *data, unsigned char flags);

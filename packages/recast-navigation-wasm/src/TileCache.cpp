@@ -5,10 +5,10 @@ const dtTileCacheObstacle* TileCache::getObstacleByRef(dtObstacleRef *ref)
     return m_tileCache->getObstacleByRef(*ref);
 }
 
-dtObstacleRef TileCache::getObstacleRef(const dtTileCacheObstacle* obmin) const
+dtObstacleRef* TileCache::getObstacleRef(const dtTileCacheObstacle* obmin) const
 {
     dtObstacleRef ref = m_tileCache->getObstacleRef(obmin);
-    return ref;
+    return &ref;
 }
 
 bool TileCache::init(const dtTileCacheParams *params, RecastLinearAllocator *allocator, RecastFastLZCompressor *compressor, TileCacheMeshProcessJsImpl &meshProcess)
@@ -38,10 +38,10 @@ dtCompressedTile* TileCache::getTileAt(const int tx, const int ty, const int tla
     return m_tileCache->getTileAt(tx, ty, tlayer);
 }
 
-dtCompressedTileRef TileCache::getTileRef(const dtCompressedTile* tile) const
+dtCompressedTileRef* TileCache::getTileRef(const dtCompressedTile* tile) const
 {
     dtCompressedTileRef ref = m_tileCache->getTileRef(tile);
-    return ref;
+    return &ref;
 }
 
 const dtCompressedTile* TileCache::getTileByRef(dtCompressedTileRef *ref) const
