@@ -1407,5 +1407,5 @@ enum SamplePartitionType {
 
 interface SampleTempObstaclesUtils {
     static boolean isectSegAABBCopy([Const] float[] sp, [Const] float[] sq, [Const] float[] amin, [Const] float[] amax);
-    static dtObstacleRef hitTestObstacleCopy([Const] dtTileCache tc, [Const] float[] sp, [Const] float[] sq);
+    static unsigned long hitTestObstacleCopy([Const] dtTileCache tc, [Const] float[] sp, [Const] float[] sq);
 };
