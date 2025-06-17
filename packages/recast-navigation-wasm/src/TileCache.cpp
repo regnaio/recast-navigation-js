@@ -58,9 +58,9 @@ TileCacheAddTileResult TileCache::addTile(UnsignedCharArray *tileCacheData, unsi
     return result;
 }
 
-dtStatus TileCache::buildNavMeshTile(const dtCompressedTileRef *ref, NavMesh *navMesh)
+dtStatus TileCache::buildNavMeshTile(const dtCompressedTileRef ref, NavMesh *navMesh)
 {
-    return m_tileCache->buildNavMeshTile(*ref, navMesh->getNavMesh());
+    return m_tileCache->buildNavMeshTile(ref, navMesh->getNavMesh());
 };
 
 dtStatus TileCache::buildNavMeshTilesAt(const int tx, const int ty, NavMesh *navMesh)

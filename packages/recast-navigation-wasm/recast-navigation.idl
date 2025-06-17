@@ -158,9 +158,9 @@ interface dtNavMeshCreateParams {
 
 // };
 
-interface dtCompressedTileRef {
+// interface dtCompressedTileRef {
 
-};
+// };
 
 interface dtNavMeshParams {
     void dtNavMeshParams();
@@ -622,10 +622,10 @@ interface TileCache {
 
     dtCompressedTile getTileAt([Const] long tx, [Const] long ty, [Const] long tlayer);
 	unsigned long getTileRef([Const] dtCompressedTile tile);
-	[Const] dtCompressedTile getTileByRef(dtCompressedTileRef ref);
+	[Const] dtCompressedTile getTileByRef(unsigned long ref);
 
     [Value] TileCacheAddTileResult addTile(UnsignedCharArray data, octet flags);
-    unsigned long buildNavMeshTile([Const] dtCompressedTileRef ref, NavMesh navMesh);
+    unsigned long buildNavMeshTile([Const] unsigned long ref, NavMesh navMesh);
     unsigned long buildNavMeshTilesAt([Const] long tx, [Const] long ty, NavMesh navMesh);
     [Value] TileCacheUpdateResult update(NavMesh navMesh);
     [Value] TileCacheAddObstacleResult addCylinderObstacle([Const, Ref] Vec3 position, float radius, float height);

@@ -175,7 +175,7 @@ public:
 
     TileCacheAddTileResult addTile(UnsignedCharArray *data, unsigned char flags);
 
-    dtStatus buildNavMeshTile(const dtCompressedTileRef *ref, NavMesh *navMesh);
+    dtStatus buildNavMeshTile(const dtCompressedTileRef ref, NavMesh *navMesh);
 
     dtStatus buildNavMeshTilesAt(const int tx, const int ty, NavMesh *navMesh);
 
