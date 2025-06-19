@@ -706,6 +706,14 @@ enum MoveRequestState {
     "MoveRequestState::DT_CROWDAGENT_TARGET_VELOCITY" 
 };
 
+enum UpdateFlags {
+    "UpdateFlags::DT_CROWD_ANTICIPATE_TURNS",
+    "UpdateFlags::DT_CROWD_OBSTACLE_AVOIDANCE",
+    "UpdateFlags::DT_CROWD_SEPARATION",
+    "UpdateFlags::DT_CROWD_OPTIMIZE_VIS",
+    "UpdateFlags::DT_CROWD_OPTIMIZE_TOPO"
+};
+
 interface dtPathCorridor {
     boolean init([Const] long maxPath);
     void reset(unsigned long ref, [Const] float[] pos);
