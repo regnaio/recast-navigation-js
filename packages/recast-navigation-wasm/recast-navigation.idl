@@ -1405,7 +1405,10 @@ enum SamplePartitionType {
     "SamplePartitionType::SAMPLE_PARTITION_LAYERS"
 };
 
-interface SampleTempObstaclesUtils {
-    static boolean isectSegAABBCopy([Const] float[] sp, [Const] float[] sq, [Const] float[] amin, [Const] float[] amax);
-    static unsigned long hitTestObstacleCopy([Const] dtTileCache tc, [Const] float[] sp, [Const] float[] sq);
+interface Sample {
+    static boolean isectSegAABB([Const] float[] sp, [Const] float[] sq, [Const] float[] amin, [Const] float[] amax);
+};
+
+interface Sample_TempObstacles {
+    static unsigned long hitTestObstacle([Const] dtTileCache tc, [Const] float[] sp, [Const] float[] sq);
 };
