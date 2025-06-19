@@ -1,6 +1,4 @@
-#include <float.h>
-
-#include "../recastnavigation/DetourTileCache/Include/DetourTileCache.h"
+#include "./Sample_TempObstacles.h"
 
 #include "./Sample.cpp"
 
@@ -31,4 +29,10 @@ dtObstacleRef rcHitTestObstacle(const dtTileCache *tc, const float *sp, const fl
     }
   }
   return tc->getObstacleRef(obmin);
+}
+
+dtObstacleRef Sample_TempObstacles::hitTestObstacle(const dtTileCache *tc, const float *sp, const float *sq)
+{
+  dtObstacleRef ref = rcHitTestObstacle(tc, sp, sq);
+  return ref;
 }
