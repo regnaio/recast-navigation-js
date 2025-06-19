@@ -1,6 +1,6 @@
 #include <float.h>
 
-#include "./Sample_TempObstacles.h"
+#include "../recastnavigation/DetourTileCache/Include/DetourTileCache.h"
 
 #include "./Sample.cpp"
 

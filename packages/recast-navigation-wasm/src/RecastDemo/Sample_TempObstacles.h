@@ -1,6 +1,6 @@
-#include "../recastnavigation/DetourTileCache/Include/DetourTileCache.h"
-
 #include "./Sample.h"
+
+#include "./Sample_TempObstacles.cpp"
 
 class Sample_TempObstacles : public Sample
 {

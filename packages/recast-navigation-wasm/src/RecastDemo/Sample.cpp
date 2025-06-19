@@ -1,7 +1,7 @@
 #include <float.h>
 #include <math.h>
 
-#include "./Sample.h"
+#include "../recastnavigation/Recast/Include/Recast.h"
 
 /*
   `isectSegAABB()` sources:
@@ -10,8 +10,8 @@
   - https://github.com/recastnavigation/recastnavigation/blob/main/RecastDemo/Source/CrowdTool.cpp#L45
 */
 static bool rcIsectSegAABB(const float *sp, const float *sq,
-                         const float *amin, const float *amax,
-                         float &tmin, float &tmax)
+                           const float *amin, const float *amax,
+                           float &tmin, float &tmax)
 {
   static const float EPS = 1e-6f;
 
