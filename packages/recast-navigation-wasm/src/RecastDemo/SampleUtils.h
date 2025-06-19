@@ -7,7 +7,7 @@
 
 #include "../recastnavigation/RecastDemo/Include/Sample.h"
 
-class Sample
+class SampleUtils
 {
 public:
   static bool isectSegAABB(const float *sp, const float *sq,

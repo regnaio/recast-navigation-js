@@ -1,4 +1,4 @@
-#include "./Sample.h"
+#include "./SampleUtils.h"
 
 /*
   `isectSegAABB()` sources:
@@ -49,8 +49,8 @@ static bool rcIsectSegAABB(const float *sp, const float *sq,
   return true;
 }
 
-bool Sample::isectSegAABB(const float *sp, const float *sq,
-                          const float *amin, const float *amax)
+bool SampleUtils::isectSegAABB(const float *sp, const float *sq,
+                               const float *amin, const float *amax)
 {
   float tmin, tmax; // TODO: Return these values if needed
   return rcIsectSegAABB(sp, sq, amin, amax, tmin, tmax);
