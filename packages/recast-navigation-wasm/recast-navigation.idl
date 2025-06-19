@@ -1413,10 +1413,17 @@ enum SamplePartitionType {
     "SamplePartitionType::SAMPLE_PARTITION_LAYERS"
 };
 
+interface RecastGetAgentBoundsResult {
+    attribute float[] bmin;
+    attribute float[] bmax;
+};
+
 interface SampleUtils {
     boolean isectSegAABB([Const] float[] sp, [Const] float[] sq, [Const] float[] amin, [Const] float[] amax);
 
     unsigned long hitTestObstacle([Const] dtTileCache tc, [Const] float[] sp, [Const] float[] sq);
+
+    RecastGetAgentBoundsResult getAgentBounds([Const] dtCrowdAgent ag);
 
     long hitTestAgents(dtCrowd crowd, [Const] float[] p, [Const] float[] q);
 };

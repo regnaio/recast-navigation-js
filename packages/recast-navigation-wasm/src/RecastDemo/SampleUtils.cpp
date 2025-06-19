@@ -82,7 +82,7 @@ dtObstacleRef rcHitTestObstacle(const dtTileCache *tc, const float *sp, const fl
   `getAgentBounds()` source:
   - https://github.com/recastnavigation/recastnavigation/blob/main/RecastDemo/Source/CrowdTool.cpp#L84
 */
-static void getAgentBounds(const dtCrowdAgent *ag, float *bmin, float *bmax)
+static void rcGetAgentBounds(const dtCrowdAgent *ag, float *bmin, float *bmax)
 {
   const float *p = ag->npos;
   const float r = ag->params.radius;
@@ -110,7 +110,7 @@ int rcHitTestAgents(dtCrowd *crowd, const float *s, const float *p)
     if (!ag->active)
       continue;
     float bmin[3], bmax[3];
-    getAgentBounds(ag, bmin, bmax);
+    rcGetAgentBounds(ag, bmin, bmax);
     float tmin, tmax;
     if (rcIsectSegAABB(s, p, bmin, bmax, tmin, tmax))
     {
@@ -136,6 +136,15 @@ dtObstacleRef SampleUtils::hitTestObstacle(const dtTileCache *tc, const float *s
 {
   dtObstacleRef ref = rcHitTestObstacle(tc, sp, sq);
   return ref;
+}
+
+RecastGetAgentBoundsResult *SampleUtils::getAgentBounds(const dtCrowdAgent *ag)
+{
+  RecastGetAgentBoundsResult *result = new RecastGetAgentBoundsResult;
+
+  rcGetAgentBounds(ag, result->bmin, result->bmax);
+
+  return result;
 }
 
 int SampleUtils::hitTestAgents(dtCrowd *crowd, const float *s, const float *p)

@@ -11,6 +11,12 @@
 
 #include "../recastnavigation/RecastDemo/Include/Sample.h"
 
+struct RecastGetAgentBoundsResult
+{
+  float bmin[3];
+  float bmax[3];
+};
+
 class SampleUtils
 {
 public:
@@ -18,6 +24,8 @@ public:
                     const float *amin, const float *amax);
 
   dtObstacleRef hitTestObstacle(const dtTileCache *tc, const float *sp, const float *sq);
+
+  RecastGetAgentBoundsResult *getAgentBounds(const dtCrowdAgent *ag);
 
   int hitTestAgents(dtCrowd *crowd, const float *s, const float *p);
 };
