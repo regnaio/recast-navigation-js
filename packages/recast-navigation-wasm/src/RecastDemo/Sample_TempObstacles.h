@@ -1,3 +1,5 @@
+#pragma once
+
 #include <float.h>
 
 #include "../recastnavigation/DetourTileCache/Include/DetourTileCache.h"
