@@ -4,9 +4,7 @@
 
 #include "../recastnavigation/DetourTileCache/Include/DetourTileCache.h"
 
-#include "./Sample.h"
-
-class Sample_TempObstacles : public Sample
+class Sample_TempObstacles
 {
 public:
   static dtObstacleRef hitTestObstacle(const dtTileCache *tc, const float *sp, const float *sq);
