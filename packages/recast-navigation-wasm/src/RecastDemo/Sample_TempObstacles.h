@@ -9,5 +9,5 @@
 class Sample_TempObstacles : public Sample
 {
 public:
-  dtObstacleRef hitTestObstacle(const dtTileCache *tc, const float *sp, const float *sq);
+  static dtObstacleRef hitTestObstacle(const dtTileCache *tc, const float *sp, const float *sq);
 };

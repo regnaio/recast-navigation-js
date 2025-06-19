@@ -8,6 +8,6 @@
 class Sample
 {
 public:
-  bool isectSegAABB(const float *sp, const float *sq,
+  static bool isectSegAABB(const float *sp, const float *sq,
                     const float *amin, const float *amax);
 };
