@@ -1406,7 +1406,9 @@ enum SamplePartitionType {
 };
 
 interface SampleUtils {
-    static boolean isectSegAABB([Const] float[] sp, [Const] float[] sq, [Const] float[] amin, [Const] float[] amax);
+    boolean isectSegAABB([Const] float[] sp, [Const] float[] sq, [Const] float[] amin, [Const] float[] amax);
 
-    static unsigned long hitTestObstacle([Const] dtTileCache tc, [Const] float[] sp, [Const] float[] sq);
+    unsigned long hitTestObstacle([Const] dtTileCache tc, [Const] float[] sp, [Const] float[] sq);
+
+    long hitTestAgents(dtCrowd crowd, [Const] float[] p, [Const] float[] q);
 };

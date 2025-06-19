@@ -50,7 +50,7 @@ static bool rcIsectSegAABB(const float *sp, const float *sq,
 }
 
 /*
-  `hitTestObstacle()` sources:
+  `hitTestObstacle()` source:
   - https://github.com/recastnavigation/recastnavigation/blob/main/RecastDemo/Source/Sample_TempObstacles.cpp#L635
 */
 dtObstacleRef rcHitTestObstacle(const dtTileCache *tc, const float *sp, const float *sq)
@@ -77,6 +77,54 @@ dtObstacleRef rcHitTestObstacle(const dtTileCache *tc, const float *sp, const fl
   }
   return tc->getObstacleRef(obmin);
 }
+
+/*
+  `getAgentBounds()` source:
+  - https://github.com/recastnavigation/recastnavigation/blob/main/RecastDemo/Source/CrowdTool.cpp#L84
+*/
+static void getAgentBounds(const dtCrowdAgent *ag, float *bmin, float *bmax)
+{
+  const float *p = ag->npos;
+  const float r = ag->params.radius;
+  const float h = ag->params.height;
+  bmin[0] = p[0] - r;
+  bmin[1] = p[1];
+  bmin[2] = p[2] - r;
+  bmax[0] = p[0] + r;
+  bmax[1] = p[1] + h;
+  bmax[2] = p[2] + r;
+}
+
+/*
+  `hitTestAgents()` source:
+  - https://github.com/recastnavigation/recastnavigation/blob/main/RecastDemo/Source/CrowdTool.cpp#L760
+*/
+int rcHitTestAgents(dtCrowd *crowd, const float *s, const float *p)
+{
+  int isel = -1;
+  float tsel = FLT_MAX;
+
+  for (int i = 0; i < crowd->getAgentCount(); ++i)
+  {
+    const dtCrowdAgent *ag = crowd->getAgent(i);
+    if (!ag->active)
+      continue;
+    float bmin[3], bmax[3];
+    getAgentBounds(ag, bmin, bmax);
+    float tmin, tmax;
+    if (rcIsectSegAABB(s, p, bmin, bmax, tmin, tmax))
+    {
+      if (tmin > 0 && tmin < tsel)
+      {
+        isel = i;
+        tsel = tmin;
+      }
+    }
+  }
+
+  return isel;
+}
+
 bool SampleUtils::isectSegAABB(const float *sp, const float *sq,
                                const float *amin, const float *amax)
 {
@@ -88,4 +136,9 @@ dtObstacleRef SampleUtils::hitTestObstacle(const dtTileCache *tc, const float *s
 {
   dtObstacleRef ref = rcHitTestObstacle(tc, sp, sq);
   return ref;
+}
+
+int SampleUtils::hitTestAgents(dtCrowd *crowd, const float *s, const float *p)
+{
+  return rcHitTestAgents(crowd, s, p);
 }
