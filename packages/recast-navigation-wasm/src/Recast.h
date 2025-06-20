@@ -3,6 +3,19 @@
 #include "../recastnavigation/Recast/Include/Recast.h"
 #include "./Arrays.h"
 
+/*
+    `calcTriNormal()` source:
+    - https://github.com/recastnavigation/recastnavigation/blob/main/Recast/Source/Recast.cpp#L327
+*/
+static void rcCalcTriNormal(const float *v0, const float *v1, const float *v2, float *faceNormal)
+{
+    float e0[3], e1[3];
+    rcVsub(e0, v1, v0);
+    rcVsub(e1, v2, v0);
+    rcVcross(faceNormal, e0, e1);
+    rcVnormalize(faceNormal);
+}
+
 struct RecastCalcBoundsResult
 {
     float bmin[3];
@@ -13,6 +26,11 @@ struct RecastCalcGridSizeResult
 {
     int width;
     int height;
+};
+
+struct RecastCalcTriNormalResult
+{
+    float faceNormal[3];
 };
 
 class RecastBuildContextJsImpl
@@ -94,6 +112,20 @@ public:
     static const unsigned char NULL_AREA = RC_NULL_AREA;
     static const unsigned char WALKABLE_AREA = RC_WALKABLE_AREA;
     static const int NOT_CONNECTED = RC_NOT_CONNECTED;
+
+    RecastCalcTriNormalResult *calcTriNormal(const float *v0, const float *v1, const float *v2, float *faceNormal)
+    {
+        RecastCalcTriNormalResult *result = new RecastCalcTriNormalResult;
+
+        rcCalcTriNormal(v0, v1, v2, result->faceNormal);
+
+        if (faceNormal)
+        {
+            memcpy(faceNormal, result->faceNormal, sizeof(float) * 3);
+        }
+
+        return result;
+    }
 
     RecastCalcBoundsResult *calcBounds(const FloatArray *verts, int nv)
     {
