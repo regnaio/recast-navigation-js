@@ -1345,6 +1345,7 @@ interface DebugDrawImpl {
     void handleVertexWithColor([Const] float x, [Const] float y, [Const] float z, [Const] unsigned long color);
     void handleVertexWithColorAndUV([Const] float x, [Const] float y, [Const] float z, [Const] unsigned long color, [Const] float u, [Const] float v);
     void handleEnd();
+    unsigned long handleAreaToCol(unsigned long area);
 };
 
 interface RecastDebugDraw {
