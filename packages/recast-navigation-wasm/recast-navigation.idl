@@ -947,6 +947,10 @@ interface RecastBuildContext {
 };
 RecastBuildContext implements rcContext;
 
+interface RecastCalcTriNormalResult {
+    attribute float[] faceNormal;
+};
+
 interface RecastCalcBoundsResult {
     attribute float[] bmin;
     attribute float[] bmax;
@@ -969,6 +973,8 @@ interface Recast {
     static readonly attribute octet NULL_AREA;
     static readonly attribute octet WALKABLE_AREA;
     static readonly attribute long NOT_CONNECTED;
+
+    RecastCalcTriNormalResult calcTriNormal([Const] float[] v0, [Const] float[] v1, [Const] float[] v2);
 
     RecastCalcBoundsResult calcBounds([Const] FloatArray verts, long nv);
 

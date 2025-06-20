@@ -16,6 +16,11 @@ static void rcCalcTriNormal(const float *v0, const float *v1, const float *v2, f
     rcVnormalize(faceNormal);
 }
 
+struct RecastCalcTriNormalResult
+{
+    float faceNormal[3];
+};
+
 struct RecastCalcBoundsResult
 {
     float bmin[3];
@@ -26,11 +31,6 @@ struct RecastCalcGridSizeResult
 {
     int width;
     int height;
-};
-
-struct RecastCalcTriNormalResult
-{
-    float faceNormal[3];
 };
 
 class RecastBuildContextJsImpl
@@ -113,16 +113,11 @@ public:
     static const unsigned char WALKABLE_AREA = RC_WALKABLE_AREA;
     static const int NOT_CONNECTED = RC_NOT_CONNECTED;
 
-    RecastCalcTriNormalResult *calcTriNormal(const float *v0, const float *v1, const float *v2, float *faceNormal)
+    RecastCalcTriNormalResult *calcTriNormal(const float *v0, const float *v1, const float *v2)
     {
         RecastCalcTriNormalResult *result = new RecastCalcTriNormalResult;
 
         rcCalcTriNormal(v0, v1, v2, result->faceNormal);
-
-        if (faceNormal)
-        {
-            memcpy(faceNormal, result->faceNormal, sizeof(float) * 3);
-        }
 
         return result;
     }
