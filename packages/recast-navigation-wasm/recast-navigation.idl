@@ -534,12 +534,13 @@ interface TileCacheMeshProcess {
 };
 
 interface dtTileCacheAlloc {
-    attribute unsigned long long capacity;
-    attribute unsigned long long top;
-    attribute unsigned long long high;
 };
 
 interface RecastLinearAllocator {
+    attribute unsigned long long capacity;
+    attribute unsigned long long top;
+    attribute unsigned long long high;
+
     void RecastLinearAllocator(unsigned long long cap);
 };
 RecastLinearAllocator implements dtTileCacheAlloc;
