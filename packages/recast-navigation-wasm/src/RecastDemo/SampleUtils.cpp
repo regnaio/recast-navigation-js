@@ -258,19 +258,7 @@ dtStatus rcComputeSmoothPath(dtNavMesh *navMesh, dtNavMeshQuery *navQuery,
                              dtPolyRef *path, int *pathCount, int maxPath,
                              float *smoothPath, int *smoothPathCount)
 {
-  // dtPolyRef startRef;
-  // navQuery->findNearestPoly(startPos, halfExtents, filter, &startRef, 0);
-
-  // dtPolyRef endRef;
-  // navQuery->findNearestPoly(endPos, halfExtents, filter, &endRef, 0);
-
-  // dtPolyRef *pathArray = new dtPolyRef[maxPath];
-  // int pathCount;
-
   dtStatus status = navQuery->findPath(startRef, endRef, startPos, endPos, filter, path, pathCount, maxPath);
-
-  // int smoothPathCount = 0;
-  // float *smoothPath = new float[MAX_SMOOTH * 3];
 
   if (pathCount)
   {
