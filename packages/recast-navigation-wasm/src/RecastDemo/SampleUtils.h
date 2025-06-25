@@ -5,6 +5,8 @@
 
 #include "../recastnavigation/Recast/Include/Recast.h"
 
+#include "../recastnavigation/Detour/Include/DetourCommon.h"
+
 #include "../recastnavigation/DetourCrowd/Include/DetourCrowd.h"
 
 #include "../recastnavigation/DetourTileCache/Include/DetourTileCache.h"
@@ -15,6 +17,16 @@ struct RecastGetAgentBoundsResult
 {
   float bmin[3];
   float bmax[3];
+};
+
+struct RecastGetSteerTargetResult
+{
+  dtStatus status;
+  float steerPos[3];
+  unsigned char steerPosFlag;
+  dtPolyRef steerPosRef;
+  float *outPoints;
+  int outPointCount;
 };
 
 class SampleUtils
@@ -28,4 +40,10 @@ public:
   RecastGetAgentBoundsResult *getAgentBounds(const dtCrowdAgent *ag);
 
   int hitTestAgents(dtCrowd *crowd, const float *s, const float *p);
+
+  int fixupShortcuts(dtPolyRef *path, int npath, dtNavMeshQuery *navQuery);
+
+  RecastGetSteerTargetResult *getSteerTarget(dtNavMeshQuery *navQuery, const float *startPos, const float *endPos,
+                                             const float minTargetDist,
+                                             const dtPolyRef *path, const int pathSize);
 };
