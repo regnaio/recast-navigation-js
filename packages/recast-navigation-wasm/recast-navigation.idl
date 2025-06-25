@@ -1432,7 +1432,7 @@ interface RecastGetAgentBoundsResult {
 interface RecastGetSteerTargetResult {
     attribute unsigned long status;
     attribute float[] steerPos;
-    attribute unsigned char steerPosFlag;
+    attribute unsigned long steerPosFlag;
     attribute unsigned long steerPosRef;
     attribute float[] outPoints;
     attribute long outPointCount;
