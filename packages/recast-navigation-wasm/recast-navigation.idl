@@ -1451,5 +1451,5 @@ interface SampleUtils {
 
     RecastGetSteerTargetResult getSteerTarget(dtNavMeshQuery navQuery, [Const] float[] startPos, [Const] float[] endPos, [Const] float minTargetDist, [Const] unsigned long[] path, [Const] long pathSize);
 
-    unsigned long computeSmoothPath(dtNavMesh navMesh, dtNavMeshQuery navQuery, unsigned long startRef, unsigned long endRef, [Const] float[] startPos, [Const] float[] endPos, [Const] dtQueryFilter filter, UnsignedIntArray path, long maxPath, FloatArray smoothPath);
+    unsigned long computeSmoothPath(dtNavMesh navMesh, dtNavMeshQuery navQuery, unsigned long startRef, unsigned long endRef, [Const] float[] startPos, [Const] float[] endPos, [Const] dtQueryFilter filter, UnsignedIntArray path, IntRef pathCountRef, long maxPath, FloatArray smoothPath, IntRef smoothPathCountRef);
 };
