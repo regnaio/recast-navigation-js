@@ -4,6 +4,7 @@
 #include "../recastnavigation/Detour/Include/DetourStatus.h"
 #include "../recastnavigation/Detour/Include/DetourNavMeshBuilder.h"
 #include "../recastnavigation/DetourCrowd/Include/DetourCrowd.h"
+#include "../recastnavigation/DetourCrowd/Include/DetourPathCorridor.h"
 #include "../recastnavigation/DetourTileCache/Include/DetourTileCacheBuilder.h"
 #include "./Arrays.h"
 
@@ -98,4 +99,17 @@ public:
         const UnsignedCharArray *areas,
         const UnsignedCharArray *cons,
         UnsignedCharArray *tileCacheData);
+};
+
+class DetourPathCorridor
+{
+public:
+    int mergeCorridorStartMoved(dtPolyRef *path, const int npath, const int maxPath,
+                                const dtPolyRef *visited, const int nvisited);
+
+    int mergeCorridorEndMoved(dtPolyRef *path, const int npath, const int maxPath,
+                              const dtPolyRef *visited, const int nvisited);
+
+    int mergeCorridorStartShortcut(dtPolyRef *path, const int npath, const int maxPath,
+                                   const dtPolyRef *visited, const int nvisited);
 };
