@@ -260,7 +260,9 @@ dtStatus rcComputeSmoothPath(dtNavMesh *navMesh, dtNavMeshQuery *navQuery,
 {
   dtStatus status = navQuery->findPath(startRef, endRef, startPos, endPos, filter, path, pathCount, maxPath);
 
-  if (pathCount)
+  int nSmoothPath = 0;
+
+  if (*pathCount)
   {
     // Iterate over the path to find smooth path on the detail mesh surface.
     dtPolyRef polys[MAX_POLYS];
@@ -274,7 +276,7 @@ dtStatus rcComputeSmoothPath(dtNavMesh *navMesh, dtNavMeshQuery *navQuery,
     static const float STEP_SIZE = 0.5f;
     static const float SLOP = 0.01f;
 
-    int nSmoothPath = 0;
+    nSmoothPath = 0;
 
     dtVcopy(&smoothPath[nSmoothPath * 3], iterPos);
     nSmoothPath++;
@@ -381,10 +383,10 @@ dtStatus rcComputeSmoothPath(dtNavMesh *navMesh, dtNavMeshQuery *navQuery,
         dtVcopy(&smoothPath[nSmoothPath * 3], iterPos);
         nSmoothPath++;
       }
-
-      *smoothPathCount = nSmoothPath;
     }
   }
+
+  *smoothPathCount = nSmoothPath;
 
   return status;
 }
