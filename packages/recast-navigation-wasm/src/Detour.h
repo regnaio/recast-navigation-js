@@ -106,10 +106,8 @@ class DetourPathCorridor
 public:
     int mergeCorridorStartMoved(dtPolyRef *path, const int npath, const int maxPath,
                                 const dtPolyRef *visited, const int nvisited);
-
     int mergeCorridorEndMoved(dtPolyRef *path, const int npath, const int maxPath,
                               const dtPolyRef *visited, const int nvisited);
-
     int mergeCorridorStartShortcut(dtPolyRef *path, const int npath, const int maxPath,
                                    const dtPolyRef *visited, const int nvisited);
 };

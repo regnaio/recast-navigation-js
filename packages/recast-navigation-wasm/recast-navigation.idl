@@ -1121,6 +1121,12 @@ interface DetourTileCacheBuilder {
     long buildTileCacheLayer(RecastFastLZCompressor comp, dtTileCacheLayerHeader header, [Const] UnsignedCharArray heights, [Const] UnsignedCharArray areas, [Const] UnsignedCharArray cons, UnsignedCharArray tileCacheData);
 };
 
+interface DetourPathCorridor {
+    long mergeCorridorStartMoved(unsigned long[] path, [Const] long npath, [Const] long maxPath, [Const] unsigned long[] visited, [Const] long nvisited);
+    long mergeCorridorEndMoved(unsigned long[] path, [Const] long npath, [Const] long maxPath, [Const] unsigned long[] visited, [Const] long nvisited);
+    long mergeCorridorStartShortcut(unsigned long[] path, [Const] long npath, [Const] long maxPath, [Const] unsigned long[] visited, [Const] long nvisited);
+};
+
 interface rcChunkyTriMeshNode {
     attribute float[] bmin;
     attribute float[] bmax;
