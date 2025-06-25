@@ -1429,6 +1429,15 @@ interface RecastGetAgentBoundsResult {
     attribute float[] bmax;
 };
 
+interface RecastGetSteerTargetResult {
+    attribute unsigned long status;
+    attribute float[] steerPos;
+    attribute unsigned char steerPosFlag;
+    attribute unsigned long steerPosRef;
+    attribute float[] outPoints;
+    attribute long outPointCount;
+};
+
 interface SampleUtils {
     boolean isectSegAABB([Const] float[] sp, [Const] float[] sq, [Const] float[] amin, [Const] float[] amax);
 
@@ -1436,5 +1445,11 @@ interface SampleUtils {
 
     RecastGetAgentBoundsResult getAgentBounds([Const] dtCrowdAgent ag);
 
-    long hitTestAgents(dtCrowd crowd, [Const] float[] p, [Const] float[] q);
+    long hitTestAgents(dtCrowd crowd, [Const] float[] s, [Const] float[] p);
+
+    long fixupShortcuts(unsigned long[] path, long npath, dtNavMeshQuery navQuery);
+
+    RecastGetSteerTargetResult getSteerTarget(dtNavMeshQuery navQuery, [Const] float[] startPos, [Const] float[] endPos, [Const] float minTargetDist, [Const] unsigned long[] path, [Const] long pathSize);
+
+    unsigned long computeSmoothPath(dtNavMesh navMesh, dtNavMeshQuery navQuery, unsigned long startRef, unsigned long endRef, [Const] float[] startPos, [Const] float[] endPos, [Const] dtQueryFilter filter, UnsignedIntArray path, long maxPath, FloatArray smoothPath);
 };
