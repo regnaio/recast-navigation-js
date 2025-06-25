@@ -193,6 +193,12 @@ static int rcFixupShortcuts(dtPolyRef *path, int npath, dtNavMeshQuery *navQuery
 }
 
 /*
+  https://github.com/recastnavigation/recastnavigation/blob/main/RecastDemo/Include/NavMeshTesterTool.h#L53
+*/
+static const int MAX_POLYS = 256;
+static const int MAX_SMOOTH = 2048;
+
+/*
   `getSteerTarget()` source:
   - https://github.com/recastnavigation/recastnavigation/blob/main/RecastDemo/Source/NavMeshTesterTool.cpp#L123
 */
@@ -242,6 +248,159 @@ static bool rcGetSteerTarget(dtNavMeshQuery *navQuery, const float *startPos, co
   return true;
 }
 
+/*
+  https://github.com/recastnavigation/recastnavigation/blob/main/RecastDemo/Source/NavMeshTesterTool.cpp#L663
+*/
+dtStatus rcComputeSmoothPath(dtNavMesh *navMesh, dtNavMeshQuery *navQuery,
+                             dtPolyRef startRef, dtPolyRef endRef,
+                             const float *startPos, const float *endPos, /* const float *halfExtents, */
+                             const dtQueryFilter *filter,
+                             dtPolyRef *path, int *pathCount, int maxPath,
+                             float *smoothPath, int *smoothPathCount)
+{
+  // dtPolyRef startRef;
+  // navQuery->findNearestPoly(startPos, halfExtents, filter, &startRef, 0);
+
+  // dtPolyRef endRef;
+  // navQuery->findNearestPoly(endPos, halfExtents, filter, &endRef, 0);
+
+  // dtPolyRef *pathArray = new dtPolyRef[maxPath];
+  // int pathCount;
+
+  dtStatus status = navQuery->findPath(startRef, endRef, startPos, endPos, filter, path, pathCount, maxPath);
+
+  // int smoothPathCount = 0;
+  // float *smoothPath = new float[MAX_SMOOTH * 3];
+
+  if (pathCount)
+  {
+    // Iterate over the path to find smooth path on the detail mesh surface.
+    dtPolyRef polys[MAX_POLYS];
+    memcpy(polys, path, sizeof(dtPolyRef) * *pathCount);
+    int npolys = *pathCount;
+
+    float iterPos[3], targetPos[3];
+    navQuery->closestPointOnPoly(startRef, startPos, iterPos, 0);
+    navQuery->closestPointOnPoly(polys[npolys - 1], endPos, targetPos, 0);
+
+    static const float STEP_SIZE = 0.5f;
+    static const float SLOP = 0.01f;
+
+    int nSmoothPath = 0;
+
+    dtVcopy(&smoothPath[nSmoothPath * 3], iterPos);
+    nSmoothPath++;
+
+    // Move towards target a small advancement at a time until target reached or
+    // when ran out of memory to store the path.
+    while (npolys && nSmoothPath < MAX_SMOOTH)
+    {
+      // Find location to steer towards.
+      float steerPos[3];
+      unsigned char steerPosFlag;
+      dtPolyRef steerPosRef;
+
+      if (!rcGetSteerTarget(navQuery, iterPos, targetPos, SLOP,
+                            polys, npolys, steerPos, steerPosFlag, steerPosRef))
+        break;
+
+      bool endOfPath = (steerPosFlag & DT_STRAIGHTPATH_END) ? true : false;
+      bool offMeshConnection = (steerPosFlag & DT_STRAIGHTPATH_OFFMESH_CONNECTION) ? true : false;
+
+      // Find movement delta.
+      float delta[3], len;
+      dtVsub(delta, steerPos, iterPos);
+      len = dtMathSqrtf(dtVdot(delta, delta));
+      // If the steer target is end of path or off-mesh link, do not move past the location.
+      if ((endOfPath || offMeshConnection) && len < STEP_SIZE)
+        len = 1;
+      else
+        len = STEP_SIZE / len;
+      float moveTgt[3];
+      dtVmad(moveTgt, iterPos, delta, len);
+
+      // Move
+      float result[3];
+      dtPolyRef visited[16];
+      int nvisited = 0;
+      navQuery->moveAlongSurface(polys[0], iterPos, moveTgt, filter,
+                                 result, visited, &nvisited, 16);
+
+      npolys = dtMergeCorridorStartMoved(polys, npolys, MAX_POLYS, visited, nvisited);
+      npolys = rcFixupShortcuts(polys, npolys, navQuery);
+
+      float h = 0;
+      navQuery->getPolyHeight(polys[0], result, &h);
+      result[1] = h;
+      dtVcopy(iterPos, result);
+
+      // Handle end of path and off-mesh links when close enough.
+      if (endOfPath && inRange(iterPos, steerPos, SLOP, 1.0f))
+      {
+        // Reached end of path.
+        dtVcopy(iterPos, targetPos);
+        if (nSmoothPath < MAX_SMOOTH)
+        {
+          dtVcopy(&smoothPath[nSmoothPath * 3], iterPos);
+          nSmoothPath++;
+        }
+        break;
+      }
+      else if (offMeshConnection && inRange(iterPos, steerPos, SLOP, 1.0f))
+      {
+        // Reached off-mesh connection.
+        float startPos[3], endPos[3];
+
+        // Advance the path up to and over the off-mesh connection.
+        dtPolyRef prevRef = 0, polyRef = polys[0];
+        int npos = 0;
+        while (npos < npolys && polyRef != steerPosRef)
+        {
+          prevRef = polyRef;
+          polyRef = polys[npos];
+          npos++;
+        }
+        for (int i = npos; i < npolys; ++i)
+          polys[i - npos] = polys[i];
+        npolys -= npos;
+
+        // Handle the connection.
+        status = navMesh->getOffMeshConnectionPolyEndPoints(prevRef, polyRef, startPos, endPos);
+        if (dtStatusSucceed(status))
+        {
+          if (nSmoothPath < MAX_SMOOTH)
+          {
+            dtVcopy(&smoothPath[nSmoothPath * 3], startPos);
+            nSmoothPath++;
+            // Hack to make the dotted path not visible during off-mesh connection.
+            if (nSmoothPath & 1)
+            {
+              dtVcopy(&smoothPath[nSmoothPath * 3], startPos);
+              nSmoothPath++;
+            }
+          }
+          // Move position at the other side of the off-mesh link.
+          dtVcopy(iterPos, endPos);
+          float eh = 0.0f;
+          navQuery->getPolyHeight(polys[0], iterPos, &eh);
+          iterPos[1] = eh;
+        }
+      }
+
+      // Store results.
+      if (nSmoothPath < MAX_SMOOTH)
+      {
+        dtVcopy(&smoothPath[nSmoothPath * 3], iterPos);
+        nSmoothPath++;
+      }
+
+      *smoothPathCount = nSmoothPath;
+    }
+  }
+
+  return status;
+}
+
 bool SampleUtils::isectSegAABB(const float *sp, const float *sq,
                                const float *amin, const float *amax)
 {
@@ -286,4 +445,33 @@ RecastGetSteerTargetResult *SampleUtils::getSteerTarget(dtNavMeshQuery *navQuery
                                      result->outPoints, &result->outPointCount);
 
   return result;
+}
+
+dtStatus SampleUtils::computeSmoothPath(dtNavMesh *navMesh, dtNavMeshQuery *navQuery,
+                                        dtPolyRef startRef, dtPolyRef endRef,
+                                        const float *startPos, const float *endPos,
+                                        const dtQueryFilter *filter,
+                                        UnsignedIntArray *path, int maxPath,
+                                        FloatArray *smoothPath)
+{
+  dtPolyRef *pathArray = new dtPolyRef[maxPath];
+  int pathCount = 0;
+
+  float *smoothPathArray = new float[MAX_SMOOTH * 3];
+  int smoothPathCount = 0;
+
+  dtStatus status = rcComputeSmoothPath(navMesh, navQuery,
+                                        startRef, endRef,
+                                        startPos, endPos,
+                                        filter,
+                                        pathArray, &pathCount, maxPath,
+                                        smoothPathArray, &smoothPathCount);
+
+  path->copy(pathArray, pathCount);
+  delete[] pathArray;
+
+  smoothPath->copy(smoothPathArray, smoothPathCount);
+  delete[] smoothPathArray;
+
+  return status;
 }

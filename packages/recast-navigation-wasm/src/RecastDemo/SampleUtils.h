@@ -2,6 +2,7 @@
 
 #include <float.h>
 #include <math.h>
+#include <string.h>
 
 #include "../recastnavigation/Recast/Include/Recast.h"
 
@@ -12,6 +13,10 @@
 #include "../recastnavigation/DetourTileCache/Include/DetourTileCache.h"
 
 #include "../recastnavigation/RecastDemo/Include/Sample.h"
+
+#include "../recastnavigation/RecastDemo/Include/NavMeshTesterTool.h"
+
+#include "../Arrays.h"
 
 struct RecastGetAgentBoundsResult
 {
@@ -46,4 +51,11 @@ public:
   RecastGetSteerTargetResult *getSteerTarget(dtNavMeshQuery *navQuery, const float *startPos, const float *endPos,
                                              const float minTargetDist,
                                              const dtPolyRef *path, const int pathSize);
+
+  dtStatus computeSmoothPath(dtNavMesh *navMesh, dtNavMeshQuery *navQuery,
+                             dtPolyRef startRef, dtPolyRef endRef,
+                             const float *startPos, const float *endPos,
+                             const dtQueryFilter *filter,
+                             UnsignedIntArray *path, int maxPath,
+                             FloatArray *smoothPath);
 };
