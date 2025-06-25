@@ -17,6 +17,7 @@
 #include "../recastnavigation/RecastDemo/Include/NavMeshTesterTool.h"
 
 #include "../Arrays.h"
+#include "../Refs.h"
 
 struct RecastGetAgentBoundsResult
 {
@@ -56,6 +57,6 @@ public:
                              dtPolyRef startRef, dtPolyRef endRef,
                              const float *startPos, const float *endPos,
                              const dtQueryFilter *filter,
-                             UnsignedIntArray *path, int maxPath,
-                             FloatArray *smoothPath);
+                             UnsignedIntArray *path, IntRef *pathCount, int maxPath,
+                             FloatArray *smoothPath, IntRef *smoothPathCount);
 };

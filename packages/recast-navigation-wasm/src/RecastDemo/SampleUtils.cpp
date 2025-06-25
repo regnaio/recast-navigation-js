@@ -451,26 +451,24 @@ dtStatus SampleUtils::computeSmoothPath(dtNavMesh *navMesh, dtNavMeshQuery *navQ
                                         dtPolyRef startRef, dtPolyRef endRef,
                                         const float *startPos, const float *endPos,
                                         const dtQueryFilter *filter,
-                                        UnsignedIntArray *path, int maxPath,
-                                        FloatArray *smoothPath)
+                                        UnsignedIntArray *path, IntRef *pathCount, int maxPath,
+                                        FloatArray *smoothPath, IntRef *smoothPathCount)
 {
   dtPolyRef *pathArray = new dtPolyRef[maxPath];
-  int pathCount = 0;
 
   float *smoothPathArray = new float[MAX_SMOOTH * 3];
-  int smoothPathCount = 0;
 
   dtStatus status = rcComputeSmoothPath(navMesh, navQuery,
                                         startRef, endRef,
                                         startPos, endPos,
                                         filter,
-                                        pathArray, &pathCount, maxPath,
-                                        smoothPathArray, &smoothPathCount);
+                                        pathArray, &pathCount->value, maxPath,
+                                        smoothPathArray, &smoothPathCount->value);
 
-  path->copy(pathArray, pathCount);
+  path->copy(pathArray, pathCount->value);
   delete[] pathArray;
 
-  smoothPath->copy(smoothPathArray, smoothPathCount);
+  smoothPath->copy(smoothPathArray, smoothPathCount->value);
   delete[] smoothPathArray;
 
   return status;
