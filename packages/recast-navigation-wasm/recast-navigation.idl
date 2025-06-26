@@ -1449,7 +1449,7 @@ interface SampleUtils {
 
     long fixupShortcuts(unsigned long[] path, long npath, dtNavMeshQuery navQuery);
 
-    RecastGetSteerTargetResult getSteerTarget(dtNavMeshQuery navQuery, [Const] float[] startPos, [Const] float[] endPos, [Const] float minTargetDist, [Const] unsigned long[] path, [Const] long pathSize);
+    RecastGetSteerTargetResult getSteerTarget(dtNavMeshQuery navQuery, [Const] float[] startPos, [Const] float[] endPos, [Const] float minTargetDist, UnsignedIntArray path);
 
     unsigned long computeSmoothPath(dtNavMesh navMesh, dtNavMeshQuery navQuery, unsigned long startRef, unsigned long endRef, [Const] float[] startPos, [Const] float[] endPos, [Const] dtQueryFilter filter, UnsignedIntArray path, IntRef pathCountRef, long maxPath, FloatArray smoothPath, IntRef smoothPathCountRef);
 };

@@ -51,7 +51,7 @@ public:
 
   RecastGetSteerTargetResult *getSteerTarget(dtNavMeshQuery *navQuery, const float *startPos, const float *endPos,
                                              const float minTargetDist,
-                                             const dtPolyRef *path, const int pathSize);
+                                             UnsignedIntArray *path);
 
   dtStatus computeSmoothPath(dtNavMesh *navMesh, dtNavMeshQuery *navQuery,
                              dtPolyRef startRef, dtPolyRef endRef,
