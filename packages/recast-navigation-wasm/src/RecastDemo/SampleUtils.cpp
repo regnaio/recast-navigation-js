@@ -425,14 +425,16 @@ int SampleUtils::fixupShortcuts(dtPolyRef *path, int npath, dtNavMeshQuery *navQ
 
 RecastGetSteerTargetResult *SampleUtils::getSteerTarget(dtNavMeshQuery *navQuery, const float *startPos, const float *endPos,
                                                         const float minTargetDist,
-                                                        const dtPolyRef *path, const int pathSize)
+                                                        UnsignedIntArray *path)
 {
   RecastGetSteerTargetResult *result = new RecastGetSteerTargetResult;
 
-  dtStatus status = rcGetSteerTarget(navQuery, startPos, endPos,
-                                     minTargetDist, path, pathSize,
-                                     result->steerPos, result->steerPosFlag, result->steerPosRef,
-                                     result->outPoints, &result->outPointCount);
+  bool success = rcGetSteerTarget(navQuery, startPos, endPos,
+                                  minTargetDist, path->data, path->size,
+                                  result->steerPos, result->steerPosFlag, result->steerPosRef,
+                                  result->outPoints, &result->outPointCount);
+
+  result->success = success;
 
   return result;
 }
