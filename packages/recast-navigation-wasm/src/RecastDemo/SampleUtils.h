@@ -27,7 +27,7 @@ struct RecastGetAgentBoundsResult
 
 struct RecastGetSteerTargetResult
 {
-  dtStatus status;
+  bool success;
   float steerPos[3];
   unsigned char steerPosFlag;
   dtPolyRef steerPosRef;

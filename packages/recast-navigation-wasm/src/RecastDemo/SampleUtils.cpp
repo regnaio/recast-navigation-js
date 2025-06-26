@@ -427,10 +427,12 @@ RecastGetSteerTargetResult *SampleUtils::getSteerTarget(dtNavMeshQuery *navQuery
 {
   RecastGetSteerTargetResult *result = new RecastGetSteerTargetResult;
 
-  dtStatus status = rcGetSteerTarget(navQuery, startPos, endPos,
-                                     minTargetDist, path->data, path->size,
-                                     result->steerPos, result->steerPosFlag, result->steerPosRef,
-                                     result->outPoints, &result->outPointCount);
+  bool success = rcGetSteerTarget(navQuery, startPos, endPos,
+                                  minTargetDist, path->data, path->size,
+                                  result->steerPos, result->steerPosFlag, result->steerPosRef,
+                                  result->outPoints, &result->outPointCount);
+
+  result->success = success;
 
   return result;
 }
