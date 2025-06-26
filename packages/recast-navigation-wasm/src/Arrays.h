@@ -73,6 +73,25 @@ public:
     {
         return data;
     }
+
+    void splice(int start, int deleteCount)
+    {
+        int newSize = size - deleteCount;
+        T *newData = new T[newSize];
+
+        memcpy(newData, data, start * sizeof(T));
+        memcpy(newData + start, data + start + deleteCount, (size - start - deleteCount) * sizeof(T));
+
+        free();
+
+        data = newData;
+        size = newSize;
+    }
+
+    // void memmove(int size)
+    // {
+	// 	memmove(data+req, data+orig, size*sizeof(T));
+    // }
 };
 
 class IntArray : public ArrayWrapperTemplate<int>

@@ -1206,6 +1206,8 @@ interface IntArray {
     void set(long i, long value);
 
     any getDataPointer();
+
+    void splice(long start, long deleteCount);
 };
 
 interface UnsignedIntArray {
@@ -1223,6 +1225,8 @@ interface UnsignedIntArray {
     void set(long i, unsigned long value);
 
     any getDataPointer();
+
+    void splice(long start, long deleteCount);
 };
 
 interface UnsignedCharArray {
@@ -1240,6 +1244,8 @@ interface UnsignedCharArray {
     void set(long i, octet value);
 
     any getDataPointer();
+
+    void splice(long start, long deleteCount);
 };
 
 interface UnsignedShortArray {
@@ -1257,6 +1263,8 @@ interface UnsignedShortArray {
     void set(long i, unsigned short value);
 
     any getDataPointer();
+
+    void splice(long start, long deleteCount);
 };
 
 interface FloatArray {
@@ -1274,6 +1282,8 @@ interface FloatArray {
     void set(long i, float value);
 
     any getDataPointer();
+
+    void splice(long start, long deleteCount);
 };
 
 interface NavMeshImporterResult {
@@ -1453,7 +1463,7 @@ interface SampleUtils {
 
     long hitTestAgents(dtCrowd crowd, [Const] float[] s, [Const] float[] p);
 
-    long fixupShortcuts(uUnsignedIntArray path, dtNavMeshQuery navQuery);
+    long fixupShortcuts(UnsignedIntArray path, dtNavMeshQuery navQuery);
 
     RecastGetSteerTargetResult getSteerTarget(dtNavMeshQuery navQuery, [Const] float[] startPos, [Const] float[] endPos, [Const] float minTargetDist, UnsignedIntArray path);
 
