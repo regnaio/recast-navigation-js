@@ -418,9 +418,9 @@ int SampleUtils::hitTestAgents(dtCrowd *crowd, const float *s, const float *p)
   return rcHitTestAgents(crowd, s, p);
 }
 
-int SampleUtils::fixupShortcuts(dtPolyRef *path, int npath, dtNavMeshQuery *navQuery)
+int SampleUtils::fixupShortcuts(UnsignedIntArray *path, dtNavMeshQuery *navQuery)
 {
-  return rcFixupShortcuts(path, npath, navQuery);
+  return rcFixupShortcuts(path->data, path->size, navQuery);
 }
 
 RecastGetSteerTargetResult *SampleUtils::getSteerTarget(dtNavMeshQuery *navQuery, const float *startPos, const float *endPos,

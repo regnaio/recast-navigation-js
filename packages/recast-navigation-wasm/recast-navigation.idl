@@ -1122,9 +1122,9 @@ interface DetourTileCacheBuilder {
 };
 
 interface DetourPathCorridor {
-    long mergeCorridorStartMoved(unsigned long[] path, [Const] long npath, [Const] long maxPath, [Const] unsigned long[] visited, [Const] long nvisited);
-    long mergeCorridorEndMoved(unsigned long[] path, [Const] long npath, [Const] long maxPath, [Const] unsigned long[] visited, [Const] long nvisited);
-    long mergeCorridorStartShortcut(unsigned long[] path, [Const] long npath, [Const] long maxPath, [Const] unsigned long[] visited, [Const] long nvisited);
+    long mergeCorridorStartMoved(UnsignedIntArray path, [Const] long maxPath, UnsignedIntArray visited);
+    long mergeCorridorEndMoved(UnsignedIntArray path, [Const] long maxPath, UnsignedIntArray visited);
+    long mergeCorridorStartShortcut(UnsignedIntArray path, [Const] long maxPath, UnsignedIntArray visited);
 };
 
 interface rcChunkyTriMeshNode {
@@ -1453,7 +1453,7 @@ interface SampleUtils {
 
     long hitTestAgents(dtCrowd crowd, [Const] float[] s, [Const] float[] p);
 
-    long fixupShortcuts(unsigned long[] path, long npath, dtNavMeshQuery navQuery);
+    long fixupShortcuts(uUnsignedIntArray path, dtNavMeshQuery navQuery);
 
     RecastGetSteerTargetResult getSteerTarget(dtNavMeshQuery navQuery, [Const] float[] startPos, [Const] float[] endPos, [Const] float minTargetDist, UnsignedIntArray path);
 

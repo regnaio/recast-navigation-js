@@ -86,20 +86,20 @@ int DetourTileCacheBuilder::buildTileCacheLayer(
     return dtBuildTileCacheLayer(comp, header, heights->data, areas->data, cons->data, &tileCacheData->data, &tileCacheData->size);
 }
 
-int DetourPathCorridor::mergeCorridorStartMoved(dtPolyRef *path, const int npath, const int maxPath,
-                                                const dtPolyRef *visited, const int nvisited)
+int DetourPathCorridor::mergeCorridorStartMoved(UnsignedIntArray *path, const int maxPath,
+                                                UnsignedIntArray *visited)
 {
-    return dtMergeCorridorStartMoved(path, npath, maxPath, visited, nvisited);
+    return dtMergeCorridorStartMoved(path->data, path->size, maxPath, visited->data, visited->size);
 }
 
-int DetourPathCorridor::mergeCorridorEndMoved(dtPolyRef *path, const int npath, const int maxPath,
-                                              const dtPolyRef *visited, const int nvisited)
+int DetourPathCorridor::mergeCorridorEndMoved(UnsignedIntArray *path, const int maxPath,
+                                              UnsignedIntArray *visited)
 {
-    return dtMergeCorridorEndMoved(path, npath, maxPath, visited, nvisited);
+    return dtMergeCorridorEndMoved(path->data, path->size, maxPath, visited->data, visited->size);
 }
 
-int DetourPathCorridor::mergeCorridorStartShortcut(dtPolyRef *path, const int npath, const int maxPath,
-                                                   const dtPolyRef *visited, const int nvisited)
+int DetourPathCorridor::mergeCorridorStartShortcut(UnsignedIntArray *path, const int maxPath,
+                                                   UnsignedIntArray *visited)
 {
-    return dtMergeCorridorStartShortcut(path, npath, maxPath, visited, nvisited);
+    return dtMergeCorridorStartShortcut(path->data, path->size, maxPath, visited->data, visited->size);
 }

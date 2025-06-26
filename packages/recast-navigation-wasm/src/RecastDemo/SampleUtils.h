@@ -47,7 +47,7 @@ public:
 
   int hitTestAgents(dtCrowd *crowd, const float *s, const float *p);
 
-  int fixupShortcuts(dtPolyRef *path, int npath, dtNavMeshQuery *navQuery);
+  int fixupShortcuts(UnsignedIntArray *path, dtNavMeshQuery *navQuery);
 
   RecastGetSteerTargetResult *getSteerTarget(dtNavMeshQuery *navQuery, const float *startPos, const float *endPos,
                                              const float minTargetDist,
