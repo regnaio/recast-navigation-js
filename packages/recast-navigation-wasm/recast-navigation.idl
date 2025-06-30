@@ -112,6 +112,8 @@ interface dtMeshTile {
 
 interface dtNavMesh {
     void dtNavMesh();
+
+    [Const] dtNavMeshParams getParams();
 };
 
 interface dtNavMeshCreateParams {
