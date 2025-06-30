@@ -23,16 +23,16 @@ bool CrowdUtils::overOffMeshConnection(dtCrowd *crowd, int idx)
     return false;
 }
 
-void CrowdUtils::agentTeleport(dtCrowd *crowd, int idx, const float *destination, const float *halfExtents, dtQueryFilter *filter)
+dtStatus CrowdUtils::agentTeleport(dtCrowd *crowd, int idx, const float *destination, const float *halfExtents, dtQueryFilter *filter)
 {
     if (idx < 0 || idx > crowd->getAgentCount())
     {
-        return;
+        return DT_FAILURE | DT_INVALID_PARAM;
     }
 
     dtPolyRef polyRef = 0;
 
-    crowd->getNavMeshQuery()->findNearestPoly(destination, halfExtents, filter, &polyRef, 0);
+    dtStatus status = crowd->getNavMeshQuery()->findNearestPoly(destination, halfExtents, filter, &polyRef, 0);
 
     dtCrowdAgent *ag = crowd->getEditableAgent(idx);
 
@@ -64,4 +64,6 @@ void CrowdUtils::agentTeleport(dtCrowd *crowd, int idx, const float *destination
     }
 
     ag->targetState = DT_CROWDAGENT_TARGET_NONE;
+
+    return status;
 }

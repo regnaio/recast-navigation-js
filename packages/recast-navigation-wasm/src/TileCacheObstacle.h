@@ -14,8 +14,8 @@
 #include <list>
 
 #include "./Arrays.h"
-#include "./Vec.h"
 #include "./NavMesh.h"
+#include "./Vec.h"
 
 class TileCacheObstacle
 {

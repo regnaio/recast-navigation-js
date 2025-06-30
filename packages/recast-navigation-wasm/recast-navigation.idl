@@ -111,6 +111,7 @@ interface dtMeshTile {
 };
 
 interface dtNavMesh {
+    void dtNavMesh();
 };
 
 interface dtNavMeshCreateParams {
@@ -646,7 +647,7 @@ interface CrowdUtils {
 
     long getActiveAgentCount(dtCrowd crowd);
     boolean overOffMeshConnection(dtCrowd crowd, [Const] long idx);
-    void agentTeleport(dtCrowd crowd, [Const] long idx, [Const] float[] destination, [Const] float[] halfExtents, dtQueryFilter filter);
+    unsigned long agentTeleport(dtCrowd crowd, [Const] long idx, [Const] float[] destination, [Const] float[] halfExtents, dtQueryFilter filter);
 };
 
 enum dtTileFlags {

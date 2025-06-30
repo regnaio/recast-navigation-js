@@ -10,5 +10,5 @@ public:
 
     bool overOffMeshConnection(dtCrowd *crowd, int idx);
 
-    void agentTeleport(dtCrowd *crowd, int idx, const float *destination, const float *halfExtents, dtQueryFilter *filter);
+    dtStatus agentTeleport(dtCrowd *crowd, int idx, const float *destination, const float *halfExtents, dtQueryFilter *filter);
 };
