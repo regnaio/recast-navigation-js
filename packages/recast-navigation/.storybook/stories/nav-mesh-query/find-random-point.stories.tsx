@@ -1,7 +1,7 @@
-import { NavMesh, NavMeshQuery } from '@recast-navigation/core';
+import { type NavMesh, NavMeshQuery } from '@recast-navigation/core';
 import { threeToSoloNavMesh } from '@recast-navigation/three';
-import React, { useEffect, useState } from 'react';
-import { Group, Mesh, MeshBasicMaterial, Vector3Tuple } from 'three';
+import { useEffect, useState } from 'react';
+import { type Group, Mesh, type Vector3Tuple } from 'three';
 import { Debug } from '../../common/debug';
 import { NavTestEnvironment } from '../../common/nav-test-environment';
 import { decorators, htmlTunnel } from '../../decorators';
@@ -15,27 +15,13 @@ export default {
   parameters,
 };
 
-const navMeshMaterial = new MeshBasicMaterial({
-  wireframe: true,
-  color: 'red',
-});
-
 export const FindRandomPoint = () => {
   const [group, setGroup] = useState<Group | null>(null);
 
   const [navMesh, setNavMesh] = useState<NavMesh>();
   const [navMeshQuery, setNavMeshQuery] = useState<NavMeshQuery>();
   const [point, setPoint] = useState<Vector3Tuple>([0, 0, 0]);
-
-  const newPoint = async function () {
-    if (!navMeshQuery) return;
-
-    const result = navMeshQuery.findRandomPoint();
-    if (!result) return;
-
-    const point = result.randomPoint;
-    setPoint([point.x, point.y, point.z]);
-  };
+  const [version, setVersion] = useState(0);
 
   useEffect(() => {
     if (!group) return;
@@ -71,9 +57,16 @@ export const FindRandomPoint = () => {
     };
   }, [group]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: rerun on version change
   useEffect(() => {
-    newPoint();
-  }, [navMeshQuery]);
+    if (!navMeshQuery) return;
+
+    const result = navMeshQuery.findRandomPoint();
+    if (!result) return;
+
+    const point = result.randomPoint;
+    setPoint([point.x, point.y, point.z]);
+  }, [version, navMeshQuery]);
 
   return (
     <>
@@ -88,7 +81,7 @@ export const FindRandomPoint = () => {
         </mesh>
       )}
 
-      <Debug navMesh={navMesh} navMeshMaterial={navMeshMaterial} />
+      <Debug navMesh={navMesh} />
 
       <OrbitControls makeDefault />
 
@@ -102,7 +95,8 @@ export const FindRandomPoint = () => {
           }}
         >
           <button
-            onClick={newPoint}
+            type="button"
+            onClick={() => setVersion((v) => v + 1)}
             style={{
               padding: '0.5em',
               fontSize: '1em',

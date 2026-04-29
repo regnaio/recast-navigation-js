@@ -1,18 +1,18 @@
 import { OrbitControls, PivotControls } from '@react-three/drei';
-import { ThreeEvent, useFrame } from '@react-three/fiber';
+import { type ThreeEvent, useFrame } from '@react-three/fiber';
 import {
-  BoxObstacle,
+  type BoxObstacle,
   Crowd,
-  CrowdAgent,
-  CylinderObstacle,
-  NavMesh,
+  type CrowdAgent,
+  type CylinderObstacle,
+  type NavMesh,
   NavMeshQuery,
-  TileCache,
+  type TileCache,
 } from '@recast-navigation/core';
 import { threeToTileCache } from '@recast-navigation/three';
 import { useControls } from 'leva';
-import React, { useEffect, useRef, useState } from 'react';
-import { Group, Mesh, MeshBasicMaterial, Object3D, Vector3 } from 'three';
+import { useEffect, useRef, useState } from 'react';
+import { type Group, Mesh, MeshBasicMaterial, type Object3D, Vector3 } from 'three';
 import { Debug } from '../../common/debug';
 import { decorators } from '../../decorators';
 import { parameters } from '../../parameters';
@@ -22,11 +22,6 @@ export default {
   decorators,
   parameters,
 };
-
-const navMeshMaterial = new MeshBasicMaterial({
-  color: 'blue',
-  wireframe: true,
-});
 
 const obstaclesMaterial = new MeshBasicMaterial({
   color: 'red',
@@ -42,8 +37,8 @@ export const CrowdObstacles = () => {
   const [crowd, setCrowd] = useState<Crowd | undefined>();
   const [agent, setAgent] = useState<CrowdAgent | undefined>();
 
-  const boxObstacle = useRef<BoxObstacle | undefined>();
-  const cylinderObstacle = useRef<CylinderObstacle | undefined>();
+  const boxObstacle = useRef<BoxObstacle | undefined>(undefined);
+  const cylinderObstacle = useRef<CylinderObstacle | undefined>(undefined);
 
   const boxObstacleTarget = useRef<Object3D | null>(null!);
   const cylinderObstacleTarget = useRef<Object3D | null>(null!);
@@ -136,7 +131,7 @@ export const CrowdObstacles = () => {
       navMesh.destroy();
       tileCache.destroy();
     };
-  }, [group]);
+  }, [group, agentMaxAcceleration, agentMaxSpeed]);
 
   useFrame((_, delta) => {
     if (!crowd || !navMesh || !tileCache) return;
@@ -154,7 +149,7 @@ export const CrowdObstacles = () => {
     const boxObstacleResult = tileCache.addBoxObstacle(
       boxObstacleTarget.current!.getWorldPosition(new Vector3()),
       { x: 1, y: 1, z: 1 },
-      0.2
+      0.2,
     );
 
     if (boxObstacleResult.success) {
@@ -164,7 +159,7 @@ export const CrowdObstacles = () => {
     const cylinderObstacleResult = tileCache.addCylinderObstacle(
       cylinderObstacleTarget.current!.getWorldPosition(new Vector3()),
       1,
-      0.5
+      0.5,
     );
 
     if (cylinderObstacleResult.success) {
@@ -222,7 +217,6 @@ export const CrowdObstacles = () => {
       <Debug
         autoUpdate
         navMesh={navMesh}
-        navMeshMaterial={navMeshMaterial}
         tileCache={tileCache}
         obstacleMaterial={obstaclesMaterial}
         crowd={crowd}

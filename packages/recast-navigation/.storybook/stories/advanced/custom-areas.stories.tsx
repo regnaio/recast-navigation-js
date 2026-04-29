@@ -1,22 +1,22 @@
 import { Line, OrbitControls } from '@react-three/drei';
-import { ThreeEvent, useFrame } from '@react-three/fiber';
+import { type ThreeEvent, useFrame } from '@react-three/fiber';
 import {
   Crowd,
-  CrowdAgent,
-  NavMesh,
+  type CrowdAgent,
+  type NavMesh,
   NavMeshQuery,
   QueryFilter,
 } from '@recast-navigation/core';
 import { getPositionsAndIndices } from '@recast-navigation/three';
 import { useControls } from 'leva';
-import React, { RefObject, useEffect, useRef, useState } from 'react';
+import { type RefObject, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { AgentPath } from '../../common/agent-path';
 import { Debug } from '../../common/debug';
 import { decorators } from '../../decorators';
 import { parameters } from '../../parameters';
 import {
-  NavMeshGeneratorConfig,
+  type NavMeshGeneratorConfig,
   PolyFlags,
   generateNavMesh,
 } from './custom-areas-generator';
@@ -41,17 +41,12 @@ const unwalkableBoxAreas: NavMeshGeneratorConfig['unwalkableBoxAreas'] = [
   },
 ];
 
-const navMeshMaterial = new THREE.MeshBasicMaterial({
-  color: 'red',
-  wireframe: true,
-});
-
 const useNavMesh = (group: RefObject<THREE.Group>) => {
   const [navMesh, setNavMesh] = useState<NavMesh>();
   const [navMeshQuery, setNavMeshQuery] = useState<NavMeshQuery>();
 
   useEffect(() => {
-    if (!group) return;
+    if (!group.current) return;
 
     const meshes: THREE.Mesh[] = [];
 
@@ -97,7 +92,7 @@ const CustomAreas = () => {
     <>
       {waterBoxAreas.map((area, i) => (
         <mesh
-          key={i}
+          key={String(i)}
           position={[
             (area.bmax[0] + area.bmin[0]) / 2,
             (area.bmax[1] + area.bmin[1]) / 2,
@@ -122,7 +117,7 @@ const CustomAreas = () => {
 
       {unwalkableBoxAreas.map((area, i) => (
         <mesh
-          key={i}
+          key={String(i)}
           position={[
             (area.bmax[0] + area.bmin[0]) / 2,
             (area.bmax[1] + area.bmin[1]) / 2,
@@ -199,7 +194,7 @@ export const ComputePath = () => {
     return () => {
       setPath(undefined);
     };
-  }, [navMesh, canSwim]);
+  }, [navMesh, navMeshQuery, canSwim]);
 
   return (
     <>
@@ -207,9 +202,9 @@ export const ComputePath = () => {
         <Level />
       </group>
 
-      {path && <Line points={path} color={'orange'} lineWidth={10} />}
+      {path && <Line points={path} color="orange" lineWidth={10} />}
 
-      <Debug navMesh={navMesh} navMeshMaterial={navMeshMaterial} />
+      <Debug navMesh={navMesh} />
 
       <CustomAreas />
 
@@ -249,7 +244,7 @@ export const FindClosestPoint = () => {
     return () => {
       setQueryFilter(undefined);
     };
-  });
+  }, [canSwim]);
 
   useEffect(() => {
     if (!navMesh || !navMeshQuery || !queryFilter || !point) return;
@@ -266,13 +261,13 @@ export const FindClosestPoint = () => {
     });
 
     setClosestPointOnNavMesh(
-      new THREE.Vector3(nearest.x, nearest.y, nearest.z)
+      new THREE.Vector3(nearest.x, nearest.y, nearest.z),
     );
 
     return () => {
       setClosestPointOnNavMesh(undefined);
     };
-  }, [navMesh, queryFilter, point]);
+  }, [navMesh, navMeshQuery, queryFilter, point]);
 
   return (
     <>
@@ -294,7 +289,7 @@ export const FindClosestPoint = () => {
         </mesh>
       )}
 
-      <Debug navMesh={navMesh} navMeshMaterial={navMeshMaterial} />
+      <Debug navMesh={navMesh} />
 
       <CustomAreas />
 
@@ -330,16 +325,17 @@ export const SingleAgent = () => {
     crowd.navMeshQuery.defaultQueryHalfExtents.x = 5;
     crowd.navMeshQuery.defaultQueryHalfExtents.z = 5;
 
-    const { point: agentPosition } = navMeshQuery.findClosestPoint({ x: 4, y: 0, z: 4 });
+    const { point: agentPosition } = navMeshQuery.findClosestPoint({
+      x: 4,
+      y: 0,
+      z: 4,
+    });
 
-    const agent = crowd.addAgent(
-      agentPosition,
-      {
-        height: 1,
-        radius: 0.5,
-        queryFilterType: CROWD_QUERY_FILTER_TYPE,
-      }
-    );
+    const agent = crowd.addAgent(agentPosition, {
+      height: 1,
+      radius: 0.5,
+      queryFilterType: CROWD_QUERY_FILTER_TYPE,
+    });
 
     setCrowd(crowd);
     setAgent(agent);
@@ -367,7 +363,7 @@ export const SingleAgent = () => {
     if (agentTarget) {
       agent.requestMoveTarget(agentTarget);
     }
-  }, [crowd, agent, canSwim]);
+  }, [crowd, agent, agentTarget, canSwim]);
 
   useFrame((_, delta) => {
     if (!crowd) return;
@@ -400,11 +396,7 @@ export const SingleAgent = () => {
           <Level />
         </group>
 
-        <Debug
-          navMesh={navMesh}
-          navMeshMaterial={navMeshMaterial}
-          crowd={crowd}
-        />
+        <Debug navMesh={navMesh} crowd={crowd} />
       </group>
 
       <AgentPath agent={agent} target={agentTarget} />

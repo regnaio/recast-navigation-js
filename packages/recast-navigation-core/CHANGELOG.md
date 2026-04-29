@@ -1,5 +1,62 @@
 # @recast-navigation/core
 
+## 0.43.1
+
+### Patch Changes
+
+- ee8e90c: fix: changes to array classes for typescript 5.9 compat (@nyan-left, @isaac-mason)
+  - @recast-navigation/wasm@0.43.1
+
+## 0.43.0
+
+### Minor Changes
+
+- da4ca89: feat: bump webidl-dts-gen from v1.11.2 to v1.12.0
+- da4ca89: feat: refactor recast build context bindings for naming clarity, remove unnecessary base RecastBuildContextImpl bindings
+
+### Patch Changes
+
+- Updated dependencies [da4ca89]
+- Updated dependencies [da4ca89]
+  - @recast-navigation/wasm@0.43.0
+
+## 0.42.1
+
+### Patch Changes
+
+- 9eedba1: fix: remove import from 'three' in @recast-navigation/core (@RolandCsibrei)
+  - @recast-navigation/wasm@0.42.1
+
+## 0.42.0
+
+### Patch Changes
+
+- @recast-navigation/wasm@0.42.0
+
+## 0.41.0
+
+### Minor Changes
+
+- 98bd3de: feat: change drawNavMeshPolysWithFlags to take colors in duRGBA format
+- 98bd3de: feat: add utility 'rgbToDuRgba'
+
+### Patch Changes
+
+- @recast-navigation/wasm@0.41.0
+
+## 0.40.0
+
+### Minor Changes
+
+- 3e370e9: fix: debug drawer util conversion from rgb hex color to recast/detour duRGBA color unsigned int
+- e759538: fix: recast detour constants binding types
+
+### Patch Changes
+
+- Updated dependencies [e759538]
+- Updated dependencies [732eb28]
+  - @recast-navigation/wasm@0.40.0
+
 ## 0.39.0
 
 ### Minor Changes
@@ -237,7 +294,7 @@
   old usage:
 
   ```ts
-  import { NavMesh, Crowd, NavMeshQuery } from 'recast-navigation';
+  import { NavMesh, Crowd, NavMeshQuery } from "recast-navigation";
 
   const navMesh = new NavMesh();
 
@@ -253,7 +310,7 @@
   new usage:
 
   ```ts
-  import { NavMesh, Crowd, NavMeshQuery } from 'recast-navigation';
+  import { NavMesh, Crowd, NavMeshQuery } from "recast-navigation";
 
   const navMesh = new NavMesh();
 
@@ -278,10 +335,10 @@
   Note that the other `wasm` flavor currently does not support node.js environments.
 
   ```ts
-  import { init } from 'recast-navigation';
+  import { init } from "recast-navigation";
 
   // import the 'wasm' flavor - has a separate wasm file, not inlined
-  import RecastWasm from '@recast-navigation/wasm/wasm';
+  import RecastWasm from "@recast-navigation/wasm/wasm";
 
   await init(RecastWasm);
   ```
@@ -289,7 +346,7 @@
   It's still possible to use the inlined wasm flavor by not passing anything to `init` as before.
 
   ```ts
-  import { init } from 'recast-navigation';
+  import { init } from "recast-navigation";
 
   // internally dynamically imports `@recast-navigation/wasm`
   await init();
@@ -338,7 +395,7 @@
   usage changed from:
 
   ```ts
-  import { Arrays } from '@recast-navigation/core';
+  import { Arrays } from "@recast-navigation/core";
 
   Arrays.VertsArray;
   Arrays.TrisArray;
@@ -356,7 +413,7 @@
     TringleAreasArray,
     ChunkIdsArray,
     TileCacheData,
-  } from '@recast-navigation/core';
+  } from "@recast-navigation/core";
   ```
 
   The `.copy` method now directly copies the data from the source array to the emscripten heap. This should improve performance when copying large arrays.

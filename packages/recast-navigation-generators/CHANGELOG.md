@@ -1,5 +1,56 @@
 # @recast-navigation/generators
 
+## 0.43.1
+
+### Patch Changes
+
+- Updated dependencies [ee8e90c]
+  - @recast-navigation/core@0.43.1
+  - @recast-navigation/wasm@0.43.1
+
+## 0.43.0
+
+### Patch Changes
+
+- Updated dependencies [da4ca89]
+- Updated dependencies [da4ca89]
+  - @recast-navigation/core@0.43.0
+  - @recast-navigation/wasm@0.43.0
+
+## 0.42.1
+
+### Patch Changes
+
+- Updated dependencies [9eedba1]
+  - @recast-navigation/core@0.42.1
+  - @recast-navigation/wasm@0.42.1
+
+## 0.42.0
+
+### Patch Changes
+
+- @recast-navigation/core@0.42.0
+- @recast-navigation/wasm@0.42.0
+
+## 0.41.0
+
+### Patch Changes
+
+- Updated dependencies [98bd3de]
+- Updated dependencies [98bd3de]
+  - @recast-navigation/core@0.41.0
+  - @recast-navigation/wasm@0.41.0
+
+## 0.40.0
+
+### Patch Changes
+
+- Updated dependencies [3e370e9]
+- Updated dependencies [e759538]
+- Updated dependencies [732eb28]
+  - @recast-navigation/core@0.40.0
+  - @recast-navigation/wasm@0.40.0
+
 ## 0.39.0
 
 ### Patch Changes
@@ -199,7 +250,7 @@
   usage changed from:
 
   ```ts
-  import { Arrays } from '@recast-navigation/core';
+  import { Arrays } from "@recast-navigation/core";
 
   Arrays.VertsArray;
   Arrays.TrisArray;
@@ -217,7 +268,7 @@
     TringleAreasArray,
     ChunkIdsArray,
     TileCacheData,
-  } from '@recast-navigation/core';
+  } from "@recast-navigation/core";
   ```
 
   The `.copy` method now directly copies the data from the source array to the emscripten heap. This should improve performance when copying large arrays.

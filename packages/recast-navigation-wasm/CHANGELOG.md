@@ -1,5 +1,27 @@
 # @recast-navigation/wasm
 
+## 0.43.1
+
+## 0.43.0
+
+### Minor Changes
+
+- da4ca89: feat: bump webidl-dts-gen from v1.11.2 to v1.12.0
+- da4ca89: feat: refactor recast build context bindings for naming clarity, remove unnecessary base RecastBuildContextImpl bindings
+
+## 0.42.1
+
+## 0.42.0
+
+## 0.41.0
+
+## 0.40.0
+
+### Minor Changes
+
+- e759538: fix: recast detour constants binding types
+- 732eb28: feat: bump emsdk from 3.1.61 to 4.0.10
+
 ## 0.39.0
 
 ## 0.38.0

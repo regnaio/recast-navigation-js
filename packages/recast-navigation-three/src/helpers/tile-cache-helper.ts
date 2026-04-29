@@ -1,12 +1,12 @@
-import { Obstacle, TileCache } from '@recast-navigation/core';
+import type { Obstacle, TileCache } from '@recast-navigation/core';
 import {
   BoxGeometry,
   CylinderGeometry,
-  Material,
+  type Material,
   Mesh,
   MeshBasicMaterial,
   Object3D,
-  Vector3,
+  type Vector3,
 } from 'three';
 
 export type TileCacheHelperParams = {
@@ -62,7 +62,7 @@ export class TileCacheHelper extends Object3D {
           mesh.geometry = new BoxGeometry(
             halfExtents.x * 2,
             halfExtents.y * 2,
-            halfExtents.z * 2
+            halfExtents.z * 2,
           );
 
           mesh.rotation.y = angle;

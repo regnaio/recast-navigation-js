@@ -1,10 +1,10 @@
 import { OrbitControls } from '@react-three/drei';
-import { ThreeEvent } from '@react-three/fiber';
-import { floodFillPruneNavMesh, NavMeshQuery } from '@recast-navigation/core';
+import type { ThreeEvent } from '@react-three/fiber';
+import { floodFillPruneNavMesh, NavMeshQuery, rgbToDuRgba } from '@recast-navigation/core';
 import { DebugDrawer, threeToSoloNavMesh } from '@recast-navigation/three';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import * as THREE from 'three';
-import { Group, Mesh } from 'three';
+import { type Group, Mesh } from 'three';
 import { NavTestEnvironment } from '../../common/nav-test-environment';
 import { decorators, htmlTunnel } from '../../decorators';
 import { parameters } from '../../parameters';
@@ -21,7 +21,7 @@ export const FloodFillPruning = () => {
   const [debug, setDebug] = useState<DebugDrawer | undefined>();
 
   const [point, setPoint] = useState<THREE.Vector3>(
-    new THREE.Vector3(0.8, 0.26, 3.3)
+    new THREE.Vector3(0.8, 0.26, 3.3),
   );
 
   useEffect(() => {
@@ -59,7 +59,7 @@ export const FloodFillPruning = () => {
     /* debug draw */
     const debug = new DebugDrawer();
 
-    debug.drawNavMeshPolysWithFlags(navMesh, 1, 0x0000ff);
+    debug.drawNavMeshPolysWithFlags(navMesh, 1, rgbToDuRgba(0x0000ff));
 
     setDebug(debug);
 

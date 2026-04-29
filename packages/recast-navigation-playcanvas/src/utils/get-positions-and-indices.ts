@@ -1,20 +1,20 @@
 import { mergePositionsAndIndices } from '@recast-navigation/generators';
 import {
   INDEXFORMAT_UINT32,
-  Mat4,
-  Mesh,
-  MeshInstance,
+  type Mat4,
+  type Mesh,
+  type MeshInstance,
   SEMANTIC_POSITION,
   Vec3,
-  VertexBuffer,
-  VertexFormat,
+  type VertexBuffer,
+  type VertexFormat,
   VertexIterator,
 } from 'playcanvas';
 
 const _vector3: Vec3 = new Vec3();
 
 export const getPositionsAndIndices = (
-  meshInstances: MeshInstance[]
+  meshInstances: MeshInstance[],
 ): [Float32Array, Uint32Array] => {
   const toMerge: {
     positions: ArrayLike<number>;
@@ -31,7 +31,7 @@ export const getPositionsAndIndices = (
 
     const vertexFormat: VertexFormat = vertexBuffer.getFormat();
     const positionElement = vertexFormat.elements.find(
-      (element) => element.name === SEMANTIC_POSITION
+      (element) => element.name === SEMANTIC_POSITION,
     );
 
     if (!positionElement || positionElement.numComponents !== 3) {

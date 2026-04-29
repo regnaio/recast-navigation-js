@@ -1,15 +1,15 @@
 import { Line, OrbitControls } from '@react-three/drei';
 import {
   Detour,
-  NavMesh,
+  type NavMesh,
   NavMeshQuery,
-  TileCache,
+  type TileCache,
   statusDetail,
-  statusToReadableString
+  statusToReadableString,
 } from '@recast-navigation/core';
 import { threeToTileCache } from '@recast-navigation/three';
-import React, { useEffect, useState } from 'react';
-import { Group, Mesh, MeshBasicMaterial, Vector3, Vector3Tuple } from 'three';
+import { useEffect, useState } from 'react';
+import { type Group, Mesh, MeshBasicMaterial, Vector3, type Vector3Tuple } from 'three';
 import { Debug } from '../../common/debug';
 import { decorators } from '../../decorators';
 import { parameters } from '../../parameters';
@@ -19,11 +19,6 @@ export default {
   decorators,
   parameters,
 };
-
-const navMeshMaterial = new MeshBasicMaterial({
-  color: 'blue',
-  wireframe: true,
-});
 
 const obstaclesMaterial = new MeshBasicMaterial({
   color: 'red',
@@ -70,7 +65,7 @@ export const ManyObstacles = () => {
 
         console.log(
           'tileCache.update status:',
-          statusToReadableString(result.status)
+          statusToReadableString(result.status),
         );
       }
     };
@@ -87,13 +82,13 @@ export const ManyObstacles = () => {
             return tileCache.addBoxObstacle(
               obstaclePosition,
               boxObstacleSize,
-              0.2
+              0.2,
             );
           } else {
             return tileCache.addCylinderObstacle(
               obstaclePosition,
               addCylinderObstacleRadius,
-              1
+              1,
             );
           }
         };
@@ -156,7 +151,6 @@ export const ManyObstacles = () => {
       <Debug
         autoUpdate
         navMesh={navMesh}
-        navMeshMaterial={navMeshMaterial}
         tileCache={tileCache}
         obstacleMaterial={obstaclesMaterial}
       />

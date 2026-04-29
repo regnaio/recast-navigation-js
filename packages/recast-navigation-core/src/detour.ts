@@ -1,7 +1,7 @@
 import { UnsignedCharArray } from './arrays';
 import { Detour, Raw, type RawModule } from './raw';
-import { RecastPolyMesh, RecastPolyMeshDetail } from './recast';
-import { Vector3, Vector3Tuple, array, vec3 } from './utils';
+import type { RecastPolyMesh, RecastPolyMeshDetail } from './recast';
+import { type Vector3, type Vector3Tuple, array, vec3 } from './utils';
 
 export const statusSucceed = (status: number): boolean => {
   return Raw.Detour.statusSucceed(status);
@@ -29,7 +29,7 @@ export const statusToReadableString = (status: number): string => {
   }
 
   if (Raw.Detour.statusFailed(status)) {
-    let reason: string | undefined = undefined;
+    let reason: string | undefined ;
 
     const DT_STATUS_REASONS = {
       DT_WRONG_MAGIC: Detour.DT_WRONG_MAGIC,
@@ -367,7 +367,7 @@ export class DetourMeshTile {
 
 export const createNavMeshData = (navMeshCreateParams: NavMeshCreateParams) => {
   const result = Raw.DetourNavMeshBuilder.createNavMeshData(
-    navMeshCreateParams.raw
+    navMeshCreateParams.raw,
   );
 
   return {
@@ -398,12 +398,12 @@ export class NavMeshCreateParams {
   /**
    * Creates a new NavMeshCreateParams object.
    */
-  constructor()
+  constructor();
 
   /**
    * Creates a wrapper around an existing raw NavMeshCreateParams object.
    */
-  constructor(raw: RawModule.dtNavMeshCreateParams)
+  constructor(raw: RawModule.dtNavMeshCreateParams);
 
   constructor(raw?: RawModule.dtNavMeshCreateParams) {
     this.raw = raw ?? new Raw.Module.dtNavMeshCreateParams();
@@ -416,7 +416,7 @@ export class NavMeshCreateParams {
   setPolyMeshDetailCreateParams(polyMeshDetail: RecastPolyMeshDetail): void {
     Raw.DetourNavMeshBuilder.setPolyMeshDetailCreateParams(
       this.raw,
-      polyMeshDetail.raw
+      polyMeshDetail.raw,
     );
   }
 
@@ -436,12 +436,12 @@ export class NavMeshCreateParams {
       verts.push(
         connection.startPosition.x,
         connection.startPosition.y,
-        connection.startPosition.z
+        connection.startPosition.z,
       );
       verts.push(
         connection.endPosition.x,
         connection.endPosition.y,
-        connection.endPosition.z
+        connection.endPosition.z,
       );
 
       rads.push(connection.radius);
@@ -459,7 +459,7 @@ export class NavMeshCreateParams {
       dir,
       areas,
       flags,
-      userIds
+      userIds,
     );
   }
 

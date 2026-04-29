@@ -1,4 +1,4 @@
-import { NavMesh } from 'recast-navigation';
+import type { NavMesh } from 'recast-navigation';
 import {
   BufferAttribute,
   BufferGeometry,
@@ -56,7 +56,7 @@ const navMeshToPositionsAndIndices = (navMesh: NavMesh) => {
             positions.push(
               tile.verts(tileVertsBaseIndex),
               tile.verts(tileVertsBaseIndex + 1),
-              tile.verts(tileVertsBaseIndex + 2)
+              tile.verts(tileVertsBaseIndex + 2),
             );
           } else {
             const tileVertsBaseIndex =
@@ -68,7 +68,7 @@ const navMeshToPositionsAndIndices = (navMesh: NavMesh) => {
             positions.push(
               tile.detailVerts(tileVertsBaseIndex),
               tile.detailVerts(tileVertsBaseIndex + 1),
-              tile.detailVerts(tileVertsBaseIndex + 2)
+              tile.detailVerts(tileVertsBaseIndex + 2),
             );
           }
 
@@ -87,7 +87,10 @@ type GLTFExport =
       [key: string]: any;
     };
 
-export const navMeshToGLTF = (navMesh: NavMesh): Promise<GLTFExport> => {
+export const navMeshToGLTF = (
+  navMesh: NavMesh,
+  binary: boolean,
+): Promise<GLTFExport> => {
   const exporter = new GLTFExporter();
 
   const [positions, indices] = navMeshToPositionsAndIndices(navMesh);
@@ -96,7 +99,7 @@ export const navMeshToGLTF = (navMesh: NavMesh): Promise<GLTFExport> => {
 
   geometry.setAttribute(
     'position',
-    new BufferAttribute(new Float32Array(positions), 3)
+    new BufferAttribute(new Float32Array(positions), 3),
   );
   geometry.setIndex(new BufferAttribute(new Uint16Array(indices), 1));
 
@@ -107,6 +110,6 @@ export const navMeshToGLTF = (navMesh: NavMesh): Promise<GLTFExport> => {
   scene.add(mesh);
 
   return new Promise((resolve, reject) => {
-    exporter.parse(scene, resolve, reject);
+    exporter.parse(scene, resolve, reject, { binary });
   });
 };

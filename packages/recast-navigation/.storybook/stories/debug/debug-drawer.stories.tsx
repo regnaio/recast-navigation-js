@@ -1,7 +1,7 @@
 import { OrbitControls, PerspectiveCamera } from '@react-three/drei';
 import { DebugDrawer, threeToSoloNavMesh } from '@recast-navigation/three';
-import React, { useEffect, useState } from 'react';
-import { Group, Mesh } from 'three';
+import { useEffect, useState } from 'react';
+import { type Group, Mesh } from 'three';
 import { NavTestEnvironment } from '../../common/nav-test-environment';
 import { decorators } from '../../decorators';
 import { parameters } from '../../parameters';
@@ -59,7 +59,7 @@ const DebugDraw = ({ example, showModel = false }: DebugDrawProps) => {
     const { success, navMesh, intermediates } = threeToSoloNavMesh(
       meshes,
       config,
-      true
+      true,
     );
 
     if (!success) return;
@@ -72,15 +72,15 @@ const DebugDraw = ({ example, showModel = false }: DebugDrawProps) => {
       debugDrawer.drawHeightfieldWalkable(intermediates.heightfield!);
     } else if (example === DebugDrawExample.COMPACT_HEIGHTFIELD_SOLID) {
       debugDrawer.drawCompactHeightfieldSolid(
-        intermediates.compactHeightfield!
+        intermediates.compactHeightfield!,
       );
     } else if (example === DebugDrawExample.COMPACT_HEIGHTFIELD_REGIONS) {
       debugDrawer.drawCompactHeightfieldRegions(
-        intermediates.compactHeightfield!
+        intermediates.compactHeightfield!,
       );
     } else if (example === DebugDrawExample.COMPACT_HEIGHTFIELD_DISTANCE) {
       debugDrawer.drawCompactHeightfieldDistance(
-        intermediates.compactHeightfield!
+        intermediates.compactHeightfield!,
       );
     } else if (example === DebugDrawExample.RAW_CONTOURS) {
       debugDrawer.drawRawContours(intermediates.contourSet!, 1);
@@ -103,7 +103,7 @@ const DebugDraw = ({ example, showModel = false }: DebugDrawProps) => {
 
       navMesh?.destroy();
     };
-  }, [group]);
+  }, [group, example]);
 
   return (
     <>

@@ -1,16 +1,15 @@
 import cityEnvironment from '@pmndrs/assets/hdri/city.exr';
 import { Bounds, Environment, OrbitControls } from '@react-three/drei';
-import { Canvas, ThreeEvent } from '@react-three/fiber';
+import { Canvas, type ThreeEvent } from '@react-three/fiber';
 import { Leva } from 'leva';
-import { Suspense, useCallback, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useCallback, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router';
 import { exportNavMesh, init as initRecast } from 'recast-navigation';
 import {
   generateSoloNavMesh,
   generateTiledNavMesh,
 } from 'recast-navigation/generators';
 import { getPositionsAndIndices } from '@recast-navigation/three';
-import { suspend } from 'suspend-react';
 import { Mesh } from 'three';
 import { RouterPaths } from '../app';
 import {
@@ -25,12 +24,14 @@ import {
   NavMeshGeneratorInputHelper,
   NavMeshDebugDrawer,
   RecastAgent,
-  RecastAgentRef,
+  type RecastAgentRef,
   navMeshToGLTF,
 } from '../features/recast';
 import { LoadingSpinner } from '../features/ui';
 import { useEditorState } from '../state/editor-state';
 import { HtmlTunnel } from '../tunnels';
+
+await initRecast();
 
 const Editor = () => {
   const navigate = useNavigate();
@@ -49,7 +50,7 @@ const Editor = () => {
     if (!model) {
       navigate(RouterPaths.upload);
     }
-  }, [model]);
+}, [model, navigate]);
 
   const recastAgent = useRef<RecastAgentRef>(null!);
 
@@ -87,13 +88,13 @@ const Editor = () => {
             positions,
             indices,
             navMeshConfig,
-            keepIntermediates
+            keepIntermediates,
           )
         : generateSoloNavMesh(
             positions,
             indices,
             navMeshConfig,
-            keepIntermediates
+            keepIntermediates,
           );
 
       console.log('nav mesh generation result', result);
@@ -133,13 +134,21 @@ const Editor = () => {
   const exportAsGltf = useCallback(async () => {
     if (!navMesh) return;
 
-    const gltfJson = await navMeshToGLTF(navMesh);
+    const gltfJson = await navMeshToGLTF(navMesh, false);
 
     download(JSON.stringify(gltfJson), 'application/json', 'navmesh.gltf');
 
-    gtag('event', 'export_as_gltf', {
-      ...navMeshConfig,
-    });
+    gtag('event', 'export_as_gltf');
+  }, [navMesh]);
+
+  const exportAsGlb = useCallback(async () => {
+    if (!navMesh) return;
+
+    const gltfJson = await navMeshToGLTF(navMesh, true);
+
+    download(JSON.stringify(gltfJson), 'application/json', 'navmesh.glb');
+
+    gtag('event', 'export_as_gltf');
   }, [navMesh]);
 
   const exportAsRecastNavMesh = useCallback(async () => {
@@ -149,9 +158,7 @@ const Editor = () => {
 
     download(navMeshExport, 'application/octet-stream', 'navmesh.bin');
 
-    gtag('event', 'export_as_recast_nav_mesh', {
-      ...navMeshConfig,
-    });
+    gtag('event', 'export_as_recast_nav_mesh');
   }, [navMesh]);
 
   const onNavMeshPointerDown = useCallback(
@@ -166,7 +173,7 @@ const Editor = () => {
         recastAgent.current.requestMoveTarget(e.point);
       }
     },
-    [navMesh]
+    [navMesh],
   );
 
   /* controls */
@@ -175,6 +182,7 @@ const Editor = () => {
     loading,
     generateNavMesh,
     exportAsGltf,
+    exportAsGlb,
     exportAsRecastNavMesh,
   });
 
@@ -235,10 +243,6 @@ const Editor = () => {
         />
       )}
 
-      <Environment files={cityEnvironment} />
-
-      <OrbitControls makeDefault />
-
       <HtmlTunnel.In>
         {loading && <LoadingSpinner />}
 
@@ -259,17 +263,15 @@ const Editor = () => {
 };
 
 export const EditorPage = () => {
-  suspend(() => initRecast(), []);
-
   return (
     <ErrorBoundary>
-      <Suspense fallback={<LoadingSpinner />}>
-        <Canvas camera={{ position: [100, 100, 100] }}>
-          <Editor />
-        </Canvas>
+      <Canvas camera={{ position: [100, 100, 100] }}>
+        <Editor />
+        <Environment files={cityEnvironment} />
+        <OrbitControls makeDefault />
+      </Canvas>
 
-        <HtmlTunnel.Out />
-      </Suspense>
+      <HtmlTunnel.Out />
     </ErrorBoundary>
   );
 };

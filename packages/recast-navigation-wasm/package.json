@@ -6,7 +6,7 @@
     "email": "isaac@isaacmason.com",
     "url": "https://isaacmason.com/"
   },
-  "version": "0.39.0",
+  "version": "0.43.1",
   "license": "MIT",
   "homepage": "https://github.com/isaac-mason/recast-navigation-js",
   "bugs": {
@@ -46,7 +46,7 @@
     "build:debug": "npm run clean && sh build.sh debug"
   },
   "devDependencies": {
-    "webidl-dts-gen": "^1.11.0"
+    "webidl-dts-gen": "1.12.0"
   },
   "packageManager": "yarn@3.2.2"
 }
