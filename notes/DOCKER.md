@@ -9,4 +9,7 @@ clear && docker run -it --rm --platform linux/amd64 --name recast-dev-container 
 
 ./ci/build-wasm-debug.sh
 
+# `./packages/recast-navigation-wasm/CMakeLists.txt`
+# Build for browser or Node by toggling `ENVIRONMENT='web'|'node'`
+
 ```
