@@ -14,13 +14,18 @@ rm -rf ./emsdk/
 
 rm -rf ./node_modules/
 
-./ci/build-packages.sh
+./ci/build-packages.sh # not needed, since we only care about WASM
 
-./ci/build-wasm.sh
+./ci/build-wasm.sh # only one needed
 
-./ci/build-wasm-debug.sh
+./ci/build-wasm-debug.sh # generally don't use, noticeably slows down navmesh generation
 
 # `./packages/recast-navigation-wasm/CMakeLists.txt`
-# Build for browser or Node by toggling `ENVIRONMENT='web'|'node'`
+# Build for browser or Node by toggling `-s ENVIRONMENT='web'|'node'`
+
+# Outputs built to ./packages/recast-navigation-wasm/dist/
+
+# `./packages/recast-navigation-wasm/dist/recast-navigation.d.ts`
+# Delete first line: `export default Recast;`
 
 ```
