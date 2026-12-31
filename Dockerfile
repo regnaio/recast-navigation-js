@@ -1,6 +1,6 @@
 # https://github.com/isaac-mason/recast-navigation-js/blob/main/DEVELOPMENT.md
 # This project uses node 22.
-# This project uses yarn 4.
+# This project uses pnpm 10.
 # This project uses Python 3
 # This project uses Emsdk v4.0.10.
 
@@ -17,7 +17,7 @@ RUN apt-get install -y nodejs
 # https://github.com/npm/cli/issues/9151
 RUN npm i --location=global npm@~11.10.0
 RUN npm i --location=global npm@latest
-RUN npm i --location=global yarn
+RUN npm i --location=global pnpm
 
 # Update version based on ./DEVELOPMENT.md or ./ci/install-emsdk.sh
 ARG EMSDK_VERSION=4.0.10

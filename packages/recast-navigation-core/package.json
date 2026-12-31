@@ -1,12 +1,17 @@
 {
   "name": "@recast-navigation/core",
   "description": "Recast Navigation for JavaScript!",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isaac-mason/recast-navigation-js.git",
+    "directory": "packages/recast-navigation-core"
+  },
   "author": {
     "name": "Isaac Mason",
     "email": "isaac@isaacmason.com",
     "url": "https://isaacmason.com/"
   },
-  "version": "0.43.1",
+  "version": "0.44.0",
   "license": "MIT",
   "homepage": "https://github.com/isaac-mason/recast-navigation-js",
   "bugs": {
@@ -26,21 +31,20 @@
     "test": "tsc"
   },
   "dependencies": {
-    "@recast-navigation/wasm": "0.43.1"
+    "@recast-navigation/wasm": "workspace:*"
   },
   "devDependencies": {
-    "@babel/core": "^7.28.0",
-    "@babel/preset-env": "^7.28.0",
-    "@babel/preset-typescript": "^7.27.1",
-    "@rollup/plugin-babel": "^6.0.4",
-    "@rollup/plugin-commonjs": "^28.0.6",
-    "@rollup/plugin-node-resolve": "^16.0.1",
-    "@rollup/plugin-typescript": "^12.1.4",
-    "babel-loader": "^10.0.0",
-    "rollup": "^4.44.2",
-    "rollup-plugin-copy": "^3.4.0",
+    "@babel/core": "^8.0.10",
+    "@babel/preset-env": "^8.0.7",
+    "@babel/preset-typescript": "^8.0.7",
+    "@rollup/plugin-babel": "^7.1.0",
+    "@rollup/plugin-commonjs": "^29.0.3",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-typescript": "^12.3.1",
+    "babel-loader": "^10.1.1",
+    "rollup": "^4.66.0",
+    "rollup-plugin-copy": "^3.5.0",
     "rollup-plugin-filesize": "^10.0.0",
-    "typescript": "^5.9.3"
-  },
-  "packageManager": "yarn@3.2.1"
+    "typescript": "^6.0.3"
+  }
 }
